@@ -15,13 +15,12 @@
 #include "app_power_manage.h"
 #include "asm/charge.h"
 
-
 #if TCFG_KWS_VOICE_RECOGNITION_ENABLE
 #include "jl_kws/jl_kws_api.h"
 #endif /* #if TCFG_KWS_VOICE_RECOGNITION_ENABLE */
 
-#define LOG_TAG_CONST       APP
-#define LOG_TAG             "[APP]"
+#define LOG_TAG_CONST APP
+#define LOG_TAG "[APP]"
 #define LOG_ERROR_ENABLE
 #define LOG_DEBUG_ENABLE
 #define LOG_INFO_ENABLE
@@ -29,50 +28,51 @@
 #define LOG_CLI_ENABLE
 #include "debug.h"
 
+#include "../../apps/user_app/one_wire/one_wire.h"
 
 OS_SEM LED_TASK_SEM;
-
 
 /*任务列表   */
 const struct task_info task_info_table[] = {
 #if CONFIG_APP_FINDMY
-    {"app_core",            1,     0,   640 * 2,   128  },
+    {"app_core", 1, 0, 640 * 2, 128},
 #else
-    {"app_core",            1,     0,   640,   128  },
+    {"app_core", 1, 0, 640, 128},
 #endif
 
-    {"sys_event",           7,     0,   256,   0    },
-    {"btctrler",            4,     0,   512,   256  },
-    {"btencry",             1,     0,   512,   128  },
-    {"btstack",             3,     0,   768,   256   },
-    {"systimer",		    7,	   0,   128,   0	},
-    {"update",				1,	   0,   512,   0    },
-    {"dw_update",		 	2,	   0,   256,   128  },
+    {"sys_event", 7, 0, 256, 0},
+    {"btctrler", 4, 0, 512, 256},
+    {"btencry", 1, 0, 512, 128},
+    {"btstack", 3, 0, 768, 256},
+    {"systimer", 7, 0, 128, 0},
+    {"update", 1, 0, 512, 0},
+    {"dw_update", 2, 0, 256, 128},
 #if (RCSP_BTMATE_EN)
-    {"rcsp_task",		    2,	   0,   640,	0},
+    {"rcsp_task", 2, 0, 640, 0},
 #endif
-#if(USER_UART_UPDATE_ENABLE)
-    {"uart_update",	        1,	   0,   256,   128	},
+#if (USER_UART_UPDATE_ENABLE)
+    {"uart_update", 1, 0, 256, 128},
 #endif
 #if (XM_MMA_EN)
-    {"xm_mma",   		    2,	   0,   640,   256	},
+    {"xm_mma", 2, 0, 640, 256},
 #endif
-    {"usb_msd",           	1,     0,   512,   128  },
+    {"usb_msd", 1, 0, 512, 128},
 #if TCFG_AUDIO_ENABLE
-    {"audio_dec",           3,     0,   768,   128  },
-    {"audio_enc",           4,     0,   512,   128  },
-#endif/*TCFG_AUDIO_ENABLE*/
+    {"audio_dec", 3, 0, 768, 128},
+    {"audio_enc", 4, 0, 512, 128},
+#endif /*TCFG_AUDIO_ENABLE*/
 #if TCFG_KWS_VOICE_RECOGNITION_ENABLE
-    {"kws",                 2,     0,   256,   64   },
+    {"kws", 2, 0, 256, 64},
 #endif /* #if TCFG_KWS_VOICE_RECOGNITION_ENABLE */
 #if (TUYA_DEMO_EN)
-    {"user_deal",           2,     0,   512,   512  },//定义线程 tuya任务调度
+    {"user_deal", 2, 0, 512, 512}, // 定义线程 tuya任务调度
 #endif
 #if (CONFIG_APP_HILINK)
-    {"hilink_task",         2,     0,   1024,   0},//定义线程 hilink任务调度
+    {"hilink_task", 2, 0, 1024, 0}, // 定义线程 hilink任务调度
 #endif
 
-    {"led_task",            2,      0,  512,    512},//灯光
+    {"led_task", 2, 0, 512, 512}, // 灯光
+    {"msg_task", 3, 0, 256, 256}, // 用户消息处理线程
     {0, 0},
 };
 
@@ -82,13 +82,14 @@ void app_var_init(void)
 {
     app_var.play_poweron_tone = 1;
 
-    app_var.auto_off_time =  TCFG_AUTO_SHUT_DOWN_TIME;
+    app_var.auto_off_time = TCFG_AUTO_SHUT_DOWN_TIME;
     app_var.warning_tone_v = 340;
     app_var.poweroff_tone_v = 330;
 }
 
 __attribute__((weak))
-u8 get_charge_online_flag(void)
+u8
+get_charge_online_flag(void)
 {
     return 0;
 }
@@ -99,20 +100,25 @@ void check_power_on_key(void)
 #if TCFG_POWER_ON_NEED_KEY
 
     u32 delay_10ms_cnt = 0;
-    while (1) {
+    while (1)
+    {
         clr_wdt();
         os_time_dly(1);
 
         extern u8 get_power_on_status(void);
-        if (get_power_on_status()) {
+        if (get_power_on_status())
+        {
             log_info("+");
             delay_10ms_cnt++;
-            if (delay_10ms_cnt > 70) {
+            if (delay_10ms_cnt > 70)
+            {
                 /* extern void set_key_poweron_flag(u8 flag); */
                 /* set_key_poweron_flag(1); */
                 return;
             }
-        } else {
+        }
+        else
+        {
             log_info("-");
             delay_10ms_cnt = 0;
             log_info("enter softpoweroff\n");
@@ -122,12 +128,12 @@ void check_power_on_key(void)
 #endif
 }
 
-
 void app_main()
 {
     struct intent it;
 
-    if (!UPDATE_SUPPORT_DEV_IS_NULL()) {
+    if (!UPDATE_SUPPORT_DEV_IS_NULL())
+    {
         int update = 0;
         update = update_result_deal();
     }
@@ -135,11 +141,14 @@ void app_main()
     printf(">>>>>>>>>>>>>>>>>app_main...\n");
     printf(">>> v220,2022-11-23 >>>\n");
 
-    if (get_charge_online_flag()) {
-#if(TCFG_SYS_LVD_EN == 1)
+    if (get_charge_online_flag())
+    {
+#if (TCFG_SYS_LVD_EN == 1)
         vbat_check_init();
 #endif
-    } else {
+    }
+    else
+    {
         check_power_on_voltage();
     }
 
@@ -152,7 +161,7 @@ void app_main()
     extern int audio_enc_init();
     audio_dec_init();
     audio_enc_init();
-#endif/*TCFG_AUDIO_ENABLE*/
+#endif /*TCFG_AUDIO_ENABLE*/
 
 #if TCFG_KWS_VOICE_RECOGNITION_ENABLE
     jl_kws_main_user_demo();
@@ -217,11 +226,11 @@ void app_main()
     it.action = ACTION_FINDMY;
 
 #else
-    while (1) {
+    while (1)
+    {
         printf("no app!!!");
     }
 #endif
-
 
     log_info("run app>>> %s", it.name);
     log_info("%s,%s", __DATE__, __TIME__);
@@ -245,7 +254,8 @@ void app_switch(const char *name, int action)
 
     init_intent(&it);
     app = get_current_app();
-    if (app) {
+    if (app)
+    {
         /*
          * 退出当前app, 会执行state_machine()函数中APP_STA_STOP 和 APP_STA_DESTORY
          */
@@ -265,8 +275,8 @@ void app_switch(const char *name, int action)
 int eSystemConfirmStopStatus(void)
 {
     /* 系统进入在未来时间里，无任务超时唤醒，可根据用户选择系统停止，或者系统定时唤醒(100ms) */
-    //1:Endless Sleep
-    //0:100 ms wakeup
+    // 1:Endless Sleep
+    // 0:100 ms wakeup
     /* log_info("100ms wakeup"); */
     return 1;
 }
@@ -277,121 +287,168 @@ __attribute__((used)) int *__errno()
     return &err;
 }
 
-
 #if 1
 
 // --------------------------------------------------------------------------定时器
 static const u16 timer_div[] = {
-    /*0000*/    1,
-    /*0001*/    4,
-    /*0010*/    16,
-    /*0011*/    64,
-    /*0100*/    2,
-    /*0101*/    8,
-    /*0110*/    32,
-    /*0111*/    128,
-    /*1000*/    256,
-    /*1001*/    4 * 256,
-    /*1010*/    16 * 256,
-    /*1011*/    64 * 256,
-    /*1100*/    2 * 256,
-    /*1101*/    8 * 256,
-    /*1110*/    32 * 256,
-    /*1111*/    128 * 256,
+    /*0000*/ 1,
+    /*0001*/ 4,
+    /*0010*/ 16,
+    /*0011*/ 64,
+    /*0100*/ 2,
+    /*0101*/ 8,
+    /*0110*/ 32,
+    /*0111*/ 128,
+    /*1000*/ 256,
+    /*1001*/ 4 * 256,
+    /*1010*/ 16 * 256,
+    /*1011*/ 64 * 256,
+    /*1100*/ 2 * 256,
+    /*1101*/ 8 * 256,
+    /*1110*/ 32 * 256,
+    /*1111*/ 128 * 256,
 };
-#define APP_TIMER_CLK           (CONFIG_BT_NORMAL_HZ/2) //clk_get("timer")
-#define MAX_TIME_CNT            0x7fff
-#define MIN_TIME_CNT            0x100
-#define TIMER_UNIT				1
 
-#define TIMER_CON               JL_TIMER2->CON
-#define TIMER_CNT               JL_TIMER2->CNT
-#define TIMER_PRD               JL_TIMER2->PRD
-#define TIMER_VETOR             IRQ_TIME2_IDX
+#define APP_TIMER_CLK (24000000) // clk_get("timer")
+#define MAX_TIME_CNT 0x7fff
+#define MIN_TIME_CNT 0x100
+#define TIMER_UNIT 1
 
+#define TIMER_CON JL_TIMER2->CON
+#define TIMER_CNT JL_TIMER2->CNT
+#define TIMER_PRD JL_TIMER2->PRD
+#define TIMER_VETOR IRQ_TIME2_IDX
 
 ___interrupt
-AT_VOLATILE_RAM_CODE
-void user_timer_isr(void)//50us
+    AT_VOLATILE_RAM_CODE void
+    user_timer_isr(void) // 50us
 {
-	
-	TIMER_CON |= BIT(14);
+
+    TIMER_CON |= BIT(14);
 
     extern void one_wire_send(void);
-    one_wire_send();  //steomotor
-
-
-
+    one_wire_send(); // steomotor
 }
-
 
 void user_timer_init(void)
 {
-	u32 prd_cnt;
-	u8 index;
+    u32 prd_cnt;
+    u8 index;
 
-//	printf("********* user_timer_init **********\n");
-	for (index = 0; index < (sizeof(timer_div) / sizeof(timer_div[0])); index++)
-	{
+    //	printf("********* user_timer_init **********\n");
+    for (index = 0; index < (sizeof(timer_div) / sizeof(timer_div[0])); index++)
+    {
         prd_cnt = TIMER_UNIT * (APP_TIMER_CLK / 8000) / timer_div[index];
-        if (prd_cnt > MIN_TIME_CNT && prd_cnt < MAX_TIME_CNT) {
+        if (prd_cnt > MIN_TIME_CNT && prd_cnt < MAX_TIME_CNT)
+        {
             break;
         }
     }
 
-	TIMER_CNT = 0;
-	TIMER_PRD = prd_cnt;
-	request_irq(TIMER_VETOR, 0, user_timer_isr, 0);
-	TIMER_CON = (index << 4) | BIT(0) | BIT(3);
+    TIMER_CNT = 0;
+    TIMER_PRD = prd_cnt;
+    request_irq(TIMER_VETOR, 3, user_timer_isr, 0);
+    TIMER_CON = (0b0001 << 10) | (index << 4) | (0x01 << 0); // 选择晶振作为时钟源，分频系数，定时器计数模式
 }
 __initcall(user_timer_init);
 
-
 #endif
-
 
 #include "led_strip_drive.h"
 #include "hardware.h"
 
+/*
+    处理用户消息的线程 user_msg_handle_task
+
+    给该线程发送消息，例如：
+    os_taskq_post("msg_task", 1, MSG_SEQUENCER_ONE_WIRE_SEND_INFO);
+*/
+void user_msg_handle_task(void)
+{
+    int msg[32] = {0};
+
+    while (1)
+    {
+        int ret = os_taskq_pend("msg_task", msg, 1);
+        // printf("recv msg\n");
+        // printf("ret %d\n", ret);
+        if (OS_TASKQ != ret) // 类型不对
+        {
+            continue;
+        }
+
+        if (msg[0] != Q_USER) // 不是用户消息
+        {
+            continue;
+        }
+
+        // 打印接收到的消息
+        // for (u8 i =0; i < ARRAY_SIZE(msg); i++)
+        // {
+        //     printf("msg [%u]: %d\n", (u16)i, msg[i]);
+        // }
+
+        switch (msg[1])
+        {
+        case MSG_SEQUENCER_ONE_WIRE_SEND_INFO: // 使能单线发送
+        {
+            // printf("recv one wire send info\n");
+            for (u8 i = 0; i < 5; i++) // 控制重复发送次数
+            {
+                while (is_one_wire_send_end()) // 如果还未发送完，继续等待
+                {
+                    // printf("one wire send wait\n");
+                    os_time_dly(1);
+                }
+
+                enable_one_wire();
+            }
+        }
+        break;
+
+        default:
+            break;
+        }
+        // os_time_dly(1); // 前面已经有阻塞等待，可以不加这一句
+    } // while (1)
+}
 
 void main_while(void)
 {
+    read_flash_device_status_init();
+    full_color_init();
 
-
-    while(1)
+    while (1)
     {
- 
-        effect_stepmotor();    //声控，电机的音乐效果
-        stepmotor();           //无霍尔时，电机停止指令计时
-        power_motor_Init();    //电机
-        meteor_period_sub();   //流星周期控制
+
+        effect_stepmotor();  // 声控，电机的音乐效果
+        stepmotor();         // 无霍尔时，电机停止指令计时
+        power_motor_Init();  // 电机
+        meteor_period_sub(); // 流星周期控制
         sound_handle();
         run_tick_per_10ms();
         WS2812FX_service();
         os_time_dly(1);
     }
-
 }
-
-
 
 void my_main(void)
 {
 
-   
     led_gpio_init();
     led_pwm_init();
-    mic_gpio_init();       
+    mic_gpio_init();
     fan_gpio_init();
-    led_state_init();      
-    mcu_com_init();  //电机一线通信
+    led_state_init();
+    mcu_com_init(); // 电机一线通信
 
-    read_flash_device_status_init(); 
-    full_color_init();
-    os_sem_create(&LED_TASK_SEM,0);
+    os_sem_create(&LED_TASK_SEM, 0);
+
+    task_create(user_msg_handle_task, NULL, "msg_task");
+
+    /*
+        这里要放到最后，防止调用 soft_turn_on_the_light() 给线程发送消息时，
+        接收消息的线程没有创建，导致收不到消息，最后一上电电机会不工作
+    */
     task_create(main_while, NULL, "led_task");
-
 }
-
-
-

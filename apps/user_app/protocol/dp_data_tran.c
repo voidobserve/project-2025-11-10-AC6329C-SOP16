@@ -843,39 +843,36 @@ phone_music_soure = 1;
             // ---------------------------------设置电机模式-----------------------------------
             if(LedCommand[0]==0x2F && LedCommand[1]==0x06 )
             {
-              
                 extern void one_wire_set_mode(u8 m);
-                extern void enable_one_wire(void);
 
-    
-                one_wire_set_mode(LedCommand[2]); //配置模式
-                os_time_dly(1);
-                enable_one_wire();  //使用发送数据
-                extern u8 counting_flag ;
+                one_wire_set_mode(LedCommand[2]); // 配置模式
+
+                extern u8 counting_flag;
                 extern u8 set_time;
                 extern u8 stop_cnt;
-                if(LedCommand[2] == 0 && counting_flag == 0)
+                if (LedCommand[2] == 0 && counting_flag == 0)
                 {
                     fc_effect.motor_on_off = DEVICE_OFF;
-                    counting_flag = 1;  //开始计时
-                    set_time = 1;    //允许修改时间
-                }else{
+                    counting_flag = 1; // 开始计时
+                    set_time = 1;      // 允许修改时间
+                }
+                else
+                {
                     fc_effect.motor_on_off = DEVICE_ON;
                 }
 
+                os_taskq_post("msg_task", 1, MSG_SEQUENCER_ONE_WIRE_SEND_INFO);
                 fb_motor_mode();
-
             }
 
             // --------------------------------设置电机转速-----------------------------------
             if(LedCommand[0]==0x2F && LedCommand[1]==0x07 )
-            {
+            { 
                 extern void one_wire_set_period(u8 p);
                 one_wire_set_period(LedCommand[2]);
-                os_time_dly(1);
-                enable_one_wire();
-                fb_motor_speed();
 
+                os_taskq_post("msg_task", 1, MSG_SEQUENCER_ONE_WIRE_SEND_INFO);
+                fb_motor_speed();
             }
 
 
