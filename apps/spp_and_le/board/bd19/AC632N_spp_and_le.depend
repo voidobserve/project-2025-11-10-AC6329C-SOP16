@@ -31577,7 +31577,7 @@
 	"asm/mcpwm.h"
 	"led_strand_effect.h"
 
-1762765866 source:d:\a_workst\aworkst\99-以往项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\user_app\led_strip\led_strip_sys.c
+1762932191 source:d:\a_workst\aworkst\99-以往项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\user_app\led_strip\led_strip_sys.c
 	"led_strip_sys.h"
 	"Adafruit_NeoPixel.H"
 	"led_strand_effect.h"
@@ -31619,7 +31619,7 @@
 	<stdint.h>
 	"app_config.h"
 
-1762762533 source:d:\a_workst\aworkst\99-以往项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\user_app\rf24g_key\rf24g_app.c
+1762928483 source:d:\a_workst\aworkst\99-以往项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\user_app\rf24g_key\rf24g_app.c
 	"system/includes.h"
 	"task.h"
 	"event.h"
@@ -31629,7 +31629,7 @@
 	"WS2812FX.H"
 	"led_strip_sys.h"
 
-1762762533 source:d:\a_workst\aworkst\99-以往项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\user_app\save_flash\save_flash.c
+1762930852 source:d:\a_workst\aworkst\99-以往项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\user_app\save_flash\save_flash.c
 	"system/includes.h"
 	"syscfg_id.h"
 	"save_flash.h"
@@ -33091,7 +33091,7 @@
 	"debug.h"
 	"uart_update.h"
 
-1762768168 source:d:\a_workst\aworkst\99-以往项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\spp_and_le\app_main.c
+1762932173 source:d:\a_workst\aworkst\99-以往项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\spp_and_le\app_main.c
 	"system/includes.h"
 	"app_config.h"
 	"app_action.h"
@@ -33104,12 +33104,13 @@
 	"jl_kws/jl_kws_api.h"
 	"debug.h"
 	"../../apps/user_app/one_wire/one_wire.h"
+	"../../apps/user_app/led_strip/led_strand_effect.h"
 	"led_strip_drive.h"
 	"hardware.h"
 
 1762762533 d:\a_workst\aworkst\99-以往项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\common\jl_kws\jl_kws_api.h
 
-1762765511 source:d:\a_workst\aworkst\99-以往项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\user_app\one_wire\one_wire.c
+1762932449 source:d:\a_workst\aworkst\99-以往项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\user_app\one_wire\one_wire.c
 	"system/includes.h"
 	"one_wire.h"
 	"led_strand_effect.h"

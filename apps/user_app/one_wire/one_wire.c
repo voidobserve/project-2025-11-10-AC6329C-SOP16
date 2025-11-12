@@ -272,7 +272,7 @@ void one_wire_send(void)
 void one_wire_set_mode(u8 m)
 {
     fc_effect.base_ins.mode = m;
-    // printf("base_ins.mode = %d", fc_effect.base_ins.mode);
+    // printf("base_ins.mode = %u", (u16)fc_effect.base_ins.mode);
 }
 /**
  * @brief 设置电机转速

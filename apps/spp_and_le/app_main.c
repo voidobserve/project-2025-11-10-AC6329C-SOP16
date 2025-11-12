@@ -29,6 +29,7 @@
 #include "debug.h"
 
 #include "../../apps/user_app/one_wire/one_wire.h"
+#include "../../apps/user_app/led_strip/led_strand_effect.h" 
 
 OS_SEM LED_TASK_SEM;
 
@@ -402,6 +403,8 @@ void user_msg_handle_task(void)
                 }
 
                 enable_one_wire();
+                // printf("fc_effect.base_ins.mode %u\n", (u16)fc_effect.base_ins.mode);
+                // printf("__FUNC__ %s __LINE__ %u \n", __func__, __LINE__);
             }
         }
         break;
@@ -418,12 +421,14 @@ void main_while(void)
     read_flash_device_status_init();
     full_color_init();
 
+    // printf("fc_effect.on_off_flag %u\n", fc_effect.on_off_flag);
+
     while (1)
     {
 
         effect_stepmotor();  // 声控，电机的音乐效果
         stepmotor();         // 无霍尔时，电机停止指令计时
-        power_motor_Init();  // 电机
+        // power_motor_Init();  // 电机
         meteor_period_sub(); // 流星周期控制
         sound_handle();
         run_tick_per_10ms();

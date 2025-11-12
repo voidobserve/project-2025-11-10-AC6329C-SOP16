@@ -65,7 +65,7 @@ void fc_data_init(void)
     fc_effect.motor_on_off = DEVICE_ON;
 }
 
-void OpenMortor(void);
+// void OpenMortor(void);
 // static u8 tk = 0;
 /*********************************************************
  *
@@ -99,7 +99,7 @@ void soft_turn_on_the_light(void) // 软开灯处理
     printf("soft_turn_on_the_light\n");
 }
 
-void CloseMotor(void);
+// void CloseMotor(void);
 void soft_turn_off_lights(void) // 软关灯处理
 {
     fc_effect.on_off_flag = DEVICE_OFF;
@@ -714,46 +714,52 @@ void ls_set_motor_speed(void)
         fc_effect.star_speed_index = 0;
 }
 
-void CloseMotor(void)
-{
+// void CloseMotor(void)
+// {
 
-    fc_effect.motor_on_off = DEVICE_OFF;
-    one_wire_set_period(motor_period[fc_effect.star_speed_index]);
-    one_wire_set_mode(6); // 关闭电机
-    // enable_one_wire();       //启动发送电机数据
-    os_taskq_post("msg_task", 1, MSG_SEQUENCER_ONE_WIRE_SEND_INFO);
-}
+//     fc_effect.motor_on_off = DEVICE_OFF;
+//     one_wire_set_period(motor_period[fc_effect.star_speed_index]);
+//     one_wire_set_mode(6); // 关闭电机
+//     // enable_one_wire();       //启动发送电机数据
 
-u8 mo_cnt = 5;
-void OpenMortor(void)
-{
+//     printf("__FUNC__ %s __LINE__ %u \n", __func__, __LINE__);
+//     os_taskq_post("msg_task", 1, MSG_SEQUENCER_ONE_WIRE_SEND_INFO);
+// }
 
-    fc_effect.motor_on_off = DEVICE_ON;
-    mo_cnt = 5;
-}
+// u8 mo_cnt = 5;
+// void OpenMortor(void)
+// {
 
-void power_motor_Init(void)
-{
+//     fc_effect.motor_on_off = DEVICE_ON;
+//     mo_cnt = 5;
+// }
 
-    if (mo_cnt > 1)
-    {
-        mo_cnt--;
+// void power_motor_Init(void)
+// {
 
-        if (fc_effect.motor_on_off == DEVICE_ON)
-        {
-            one_wire_set_mode(4);
-            // enable_one_wire();
-            os_taskq_post("msg_task", 1, MSG_SEQUENCER_ONE_WIRE_SEND_INFO);
-        }
-        else
-        {
+//     if (mo_cnt > 1)
+//     {
+//         mo_cnt--;
 
-            one_wire_set_mode(6); // 停止电机
-            // enable_one_wire();
-            os_taskq_post("msg_task", 1, MSG_SEQUENCER_ONE_WIRE_SEND_INFO);
-        }
-    }
-}
+//         if (fc_effect.motor_on_off == DEVICE_ON)
+//         {
+//             one_wire_set_mode(4);
+//             // enable_one_wire();
+
+//             printf("__FUNC__ %s __LINE__ %u \n", __func__, __LINE__);
+//             os_taskq_post("msg_task", 1, MSG_SEQUENCER_ONE_WIRE_SEND_INFO);
+//         }
+//         else
+//         {
+
+//             one_wire_set_mode(6); // 停止电机
+//             // enable_one_wire();
+
+//             printf("__FUNC__ %s __LINE__ %u \n", __func__, __LINE__);
+//             os_taskq_post("msg_task", 1, MSG_SEQUENCER_ONE_WIRE_SEND_INFO);
+//         }
+//     }
+// }
 
 /*********************************************************
  *

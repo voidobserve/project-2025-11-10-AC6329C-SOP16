@@ -44,6 +44,7 @@ void read_flash_device_status_init(void)
         memcpy( (u8*)(&fc_effect), (u8*)(&save_flash3.fc_save) , sizeof(fc_effect_t));
     }
 
+    // printf("first read fc_effect.base_ins.mode %u\n", (u16)fc_effect.base_ins.mode);
 
 #endif
 }
