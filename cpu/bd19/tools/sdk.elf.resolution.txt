@@ -2283,6 +2283,7 @@ obj/Release/apps/user_app/led_strip/led_strip_sys.o
 -r=obj/Release/apps/user_app/led_strip/led_strip_sys.o,set_on_off_led,pl
 -r=obj/Release/apps/user_app/led_strip/led_strip_sys.o,app_set_w,pl
 -r=obj/Release/apps/user_app/led_strip/led_strip_sys.o,set_static_mode,pl
+-r=obj/Release/apps/user_app/led_strip/led_strip_sys.o,set_static_mode_by_colot_param,pl
 -r=obj/Release/apps/user_app/led_strip/led_strip_sys.o,app_set_cw,pl
 -r=obj/Release/apps/user_app/led_strip/led_strip_sys.o,ls_chose_mode_InAPP,pl
 -r=obj/Release/apps/user_app/led_strip/led_strip_sys.o,printf_buf,l
@@ -2446,6 +2447,7 @@ obj/Release/apps/user_app/rf24g_key/rf24g_app.o
 -r=obj/Release/apps/user_app/rf24g_key/rf24g_app.o,ls_sub_speed,l
 -r=obj/Release/apps/user_app/rf24g_key/rf24g_app.o,ls_add_sensitive,l
 -r=obj/Release/apps/user_app/rf24g_key/rf24g_app.o,set_static_mode,l
+-r=obj/Release/apps/user_app/rf24g_key/rf24g_app.o,set_static_mode_by_colot_param,l
 -r=obj/Release/apps/user_app/rf24g_key/rf24g_app.o,ls_chose_mode_InAPP,l
 -r=obj/Release/apps/user_app/rf24g_key/rf24g_app.o,ls_sub_music_effect,l
 -r=obj/Release/apps/user_app/rf24g_key/rf24g_app.o,ls_add_music_effect,l

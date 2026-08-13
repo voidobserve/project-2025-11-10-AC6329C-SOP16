@@ -7,6 +7,9 @@
 #include "rf24g_app.h"
 #include "WS2812FX.H"
 #include "led_strip_sys.h"
+
+#include "led_strip_sys.h"
+
 #if (TCFG_RF24GKEY_ENABLE)
 
 /* ==============================================================
@@ -248,10 +251,17 @@ void RF24G_Key_Handle(void)
             if (key_value == RF24_WARM_WHITE)
             {
                 // set_static_mode(255, 180, 20);
-                set_static_mode(
-                    ((RED | GREEN | BLUE | WHITE) >> 16) & 0xff,
-                    ((RED | GREEN | BLUE | WHITE) >> 8) & 0xff,
-                    ((RED | GREEN | BLUE | WHITE) >> 0) & 0xff);
+                // set_static_mode(
+                //     ((RED | GREEN | BLUE | WHITE) >> 16) & 0xff,
+                //     ((RED | GREEN | BLUE | WHITE) >> 8) & 0xff,
+                //     ((RED | GREEN | BLUE | WHITE) >> 0) & 0xff);
+
+                color_t color_param;
+                color_param.r = 0xFF;
+                color_param.g = 0xFF;
+                color_param.b = 0x00;
+                color_param.w = 0xFF;
+                set_static_mode_by_colot_param(color_param);
             }
             // 模式集合区
             if (key_value == RF24_ALL_MODE)
@@ -367,6 +377,7 @@ void RF24G_Key_Handle(void)
             {
                 ls_set_star_speed();
             }
+
             // 流星频率调节 5挡  4s 8s 12s 16s 20s
             if (key_value == RF24_METEOR_FREQUENCY)
             {

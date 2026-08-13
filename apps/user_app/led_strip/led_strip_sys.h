@@ -116,4 +116,9 @@ typedef enum
     IR_TIMER_120MIN = 120*60*1000,
 }AUTO_TIME_T;
 
+void set_static_mode(u8 r, u8 g, u8 b);
+void set_static_mode_by_colot_param(color_t color_param);
+
+
+
 #endif
