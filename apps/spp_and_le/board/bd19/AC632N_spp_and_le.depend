@@ -36356,7 +36356,7 @@
 	"asm/mcpwm.h"
 	"led_strand_effect.h"
 
-1786610333 source:d:\project\99-项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\user_app\led_strip\led_strip_sys.c
+1788320572 source:d:\project\99-项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\user_app\led_strip\led_strip_sys.c
 	"led_strip_sys.h"
 	"Adafruit_NeoPixel.H"
 	"led_strand_effect.h"

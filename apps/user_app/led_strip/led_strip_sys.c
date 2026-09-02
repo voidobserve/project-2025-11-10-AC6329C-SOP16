@@ -835,7 +835,7 @@ void set_static_mode_by_colot_param(color_t color_param)
     fc_effect.rgb.g = color_param.g;
     fc_effect.rgb.b = color_param.b;
     fc_effect.rgb.w = color_param.w;
-
+    fc_effect.Now_state = IS_STATIC;
     set_fc_effect(); // 效果调度
 }
 

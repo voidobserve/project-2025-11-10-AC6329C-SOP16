@@ -1520,297 +1520,297 @@ END GROUP
                 0x01e00120                _start
                 0x01e001d0                __BT_UPDATA_JUMP
  *(.text)
- .text          0x01e0025c     0xc77a ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+ .text          0x01e0025c     0xc77e ..\..\..\..\cpu\bd19\tools\sdk.elf.o
                 0x01e02bf8                update_result_get
-                0x01e067e2                __errno
-                0x01e0847a                lib_btstack_version
-                0x01e0847e                lib_media_version
-                0x01e08a36                exception_analyze
- .text          0x01e0c9d6        0x8 C:\JL\pi32\q32s-lib\libc.a(lib_a-abs.o)
-                0x01e0c9d6                abs
- .text          0x01e0c9de       0x1a C:\JL\pi32\q32s-lib\libc.a(lib_a-memchr.o)
-                0x01e0c9de                memchr
- .text          0x01e0c9f8       0x36 C:\JL\pi32\q32s-lib\libcompiler-rt.a(muldi3.o)
-                0x01e0c9f8                __muldi3
- .text          0x01e0ca2e       0x10 C:\JL\pi32\q32s-lib\libcompiler-rt.a(udivdi3.o)
-                0x01e0ca2e                __udivdi3
- .text          0x01e0ca3e      0x1f8 C:\JL\pi32\q32s-lib\libcompiler-rt.a(udivmoddi4.o)
-                0x01e0ca3e                __udivmoddi4
- .text          0x01e0cc36       0x14 C:\JL\pi32\q32s-lib\libcompiler-rt.a(umoddi3.o)
-                0x01e0cc36                __umoddi3
- .text          0x01e0cc4a      0x16a C:\JL\pi32\q32s-lib\libcompiler-rt.a(addsf3.o)
-                0x01e0cc4a                __addsf3
- .text          0x01e0cdb4       0x4c C:\JL\pi32\q32s-lib\libcompiler-rt.a(fixsfsi.o)
-                0x01e0cdb4                __fixsfsi
- .text          0x01e0ce00       0x60 C:\JL\pi32\q32s-lib\libcompiler-rt.a(floatsisf.o)
-                0x01e0ce00                __floatsisf
- .text          0x01e0ce60       0x54 C:\JL\pi32\q32s-lib\libcompiler-rt.a(floatunsisf.o)
-                0x01e0ce60                __floatunsisf
- .text          0x01e0ceb4        0x8 C:\JL\pi32\q32s-lib\libcompiler-rt.a(subsf3.o)
-                0x01e0ceb4                __subsf3
-                0x01e0cebc                btstack_code_start = .
-                0x01e0cebc                . = ALIGN (0x4)
-                0x01e0cebc                a2dp_source_media_codec_begin = .
+                0x01e067e6                __errno
+                0x01e0847e                lib_btstack_version
+                0x01e08482                lib_media_version
+                0x01e08a3a                exception_analyze
+ .text          0x01e0c9da        0x8 C:\JL\pi32\q32s-lib\libc.a(lib_a-abs.o)
+                0x01e0c9da                abs
+ .text          0x01e0c9e2       0x1a C:\JL\pi32\q32s-lib\libc.a(lib_a-memchr.o)
+                0x01e0c9e2                memchr
+ .text          0x01e0c9fc       0x36 C:\JL\pi32\q32s-lib\libcompiler-rt.a(muldi3.o)
+                0x01e0c9fc                __muldi3
+ .text          0x01e0ca32       0x10 C:\JL\pi32\q32s-lib\libcompiler-rt.a(udivdi3.o)
+                0x01e0ca32                __udivdi3
+ .text          0x01e0ca42      0x1f8 C:\JL\pi32\q32s-lib\libcompiler-rt.a(udivmoddi4.o)
+                0x01e0ca42                __udivmoddi4
+ .text          0x01e0cc3a       0x14 C:\JL\pi32\q32s-lib\libcompiler-rt.a(umoddi3.o)
+                0x01e0cc3a                __umoddi3
+ .text          0x01e0cc4e      0x16a C:\JL\pi32\q32s-lib\libcompiler-rt.a(addsf3.o)
+                0x01e0cc4e                __addsf3
+ .text          0x01e0cdb8       0x4c C:\JL\pi32\q32s-lib\libcompiler-rt.a(fixsfsi.o)
+                0x01e0cdb8                __fixsfsi
+ .text          0x01e0ce04       0x60 C:\JL\pi32\q32s-lib\libcompiler-rt.a(floatsisf.o)
+                0x01e0ce04                __floatsisf
+ .text          0x01e0ce64       0x54 C:\JL\pi32\q32s-lib\libcompiler-rt.a(floatunsisf.o)
+                0x01e0ce64                __floatunsisf
+ .text          0x01e0ceb8        0x8 C:\JL\pi32\q32s-lib\libcompiler-rt.a(subsf3.o)
+                0x01e0ceb8                __subsf3
+                0x01e0cec0                btstack_code_start = .
+                0x01e0cec0                . = ALIGN (0x4)
+                0x01e0cec0                a2dp_source_media_codec_begin = .
  *(.a2dp_source_media_codec)
-                0x01e0cebc                a2dp_source_media_codec_end = .
-                0x01e0cebc                a2dp_sink_media_probe_begin = .
+                0x01e0cec0                a2dp_source_media_codec_end = .
+                0x01e0cec0                a2dp_sink_media_probe_begin = .
  *(.a2dp_sink_media_probe)
-                0x01e0cebc                a2dp_sink_media_probe_end = .
-                0x01e0cebc                a2dp_sink_media_codec_begin = .
+                0x01e0cec0                a2dp_sink_media_probe_end = .
+                0x01e0cec0                a2dp_sink_media_codec_begin = .
  *(.a2dp_sink_media_codec)
-                0x01e0cebc                a2dp_sink_media_codec_end = .
-                0x01e0cebc                a2dp_event_handler_begin = .
+                0x01e0cec0                a2dp_sink_media_codec_end = .
+                0x01e0cec0                a2dp_event_handler_begin = .
  *(.a2dp_event_handler)
  .a2dp_event_handler
-                0x01e0cebc       0x1c ..\..\..\..\cpu\bd19\tools\sdk.elf.o
-                0x01e0cebc                a2dp_sink_event_handler
-                0x01e0ced8                a2dp_event_handler_end = .
-                0x01e0ced8                sdp_record_item_begin = .
+                0x01e0cec0       0x1c ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e0cec0                a2dp_sink_event_handler
+                0x01e0cedc                a2dp_event_handler_end = .
+                0x01e0cedc                sdp_record_item_begin = .
  *(.sdp_record_item)
-                0x01e0ced8                sdp_record_item_end = .
-                0x01e0ced8                bt_sleep_begin = .
+                0x01e0cedc                sdp_record_item_end = .
+                0x01e0cedc                bt_sleep_begin = .
  *(.bt_sleep)
- .bt_sleep      0x01e0ced8       0x60 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
-                0x01e0ced8                bt_suspend_user_cmd_loop_resumeuser_cmd_loop_release
-                0x01e0cee4                bt_suspend_a2dp_resumea2dp_release
-                0x01e0cef0                bt_suspend_avctp_resumeavctp_release
-                0x01e0cefc                bt_suspend_hfp_resumehfp_release
-                0x01e0cf08                bt_suspend_hid_resumehid_release
-                0x01e0cf14                bt_suspend_spp_resumespp_release
-                0x01e0cf20                bt_suspend_iap_resumeiap_release
-                0x01e0cf2c                bt_suspend_sdp_resumesdp_release
-                0x01e0cf38                bt_sleep_end = .
+ .bt_sleep      0x01e0cedc       0x60 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e0cedc                bt_suspend_user_cmd_loop_resumeuser_cmd_loop_release
+                0x01e0cee8                bt_suspend_a2dp_resumea2dp_release
+                0x01e0cef4                bt_suspend_avctp_resumeavctp_release
+                0x01e0cf00                bt_suspend_hfp_resumehfp_release
+                0x01e0cf0c                bt_suspend_hid_resumehid_release
+                0x01e0cf18                bt_suspend_spp_resumespp_release
+                0x01e0cf24                bt_suspend_iap_resumeiap_release
+                0x01e0cf30                bt_suspend_sdp_resumesdp_release
+                0x01e0cf3c                bt_sleep_end = .
  *(.bt_stack_const)
  .bt_stack_const
-                0x01e0cf38       0x88 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e0cf3c       0x88 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
  *(.bt_stack_code)
  .bt_stack_code
-                0x01e0cfc0     0x277a ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e0cfc4     0x277a ..\..\..\..\cpu\bd19\tools\sdk.elf.o
  *(.ble_db_const)
  *(.ble_db_code)
  *(.ble_sm_const)
  *(.ble_sm_code)
- .ble_sm_code   0x01e0f73a       0x3c ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+ .ble_sm_code   0x01e0f73e       0x3c ..\..\..\..\cpu\bd19\tools\sdk.elf.o
  *(.ble_att_const)
  .ble_att_const
-                0x01e0f776       0x17 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e0f77a       0x17 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
  *(.ble_att_code)
- *fill*         0x01e0f78d        0x1 
- .ble_att_code  0x01e0f78e      0x74e ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+ *fill*         0x01e0f791        0x1 
+ .ble_att_code  0x01e0f792      0x74e ..\..\..\..\cpu\bd19\tools\sdk.elf.o
  *(.ble_gatt_const)
  *(.ble_gatt_code)
  .ble_gatt_code
-                0x01e0fedc     0x1402 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
-                0x01e112de                BTSTACK_LE_HOST_MESH_CODE_START = .
+                0x01e0fee0     0x1402 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e112e2                BTSTACK_LE_HOST_MESH_CODE_START = .
  *(.ble_mesh_code)
  *(.ble_mesh_tinycrypt_code)
  *(.ble_mesh_const)
  *(.ble_mesh_tinycrypt_const)
                 0x00000000                BTSTACK_LE_HOST_MESH_CODE_SIZE = ABSOLUTE ((. - BTSTACK_LE_HOST_MESH_CODE_START))
-                0x01e112de                _fmna_const_begin = .
+                0x01e112e2                _fmna_const_begin = .
  *(.fmna_stack_const)
  *(.fmna_plaform_const)
  *(.fmna_crypto_const)
-                0x01e112de                _fmna_const_end = .
-                0x01e112e0                . = ALIGN (0x4)
- *fill*         0x01e112de        0x2 
-                0x01e112e0                _fmna_code_begin = .
+                0x01e112e2                _fmna_const_end = .
+                0x01e112e4                . = ALIGN (0x4)
+ *fill*         0x01e112e2        0x2 
+                0x01e112e4                _fmna_code_begin = .
  *(.fmna_stack_code)
  *(.fmna_plaform_code)
  *(.fmna_crypto_code)
-                0x01e112e0                _fmna_code_end = .
+                0x01e112e4                _fmna_code_end = .
                 0x00000000                btstack_fmna_const_size = (_fmna_const_end - _fmna_const_begin)
                 0x00000000                btstack_fmna_code_size = (_fmna_code_end - _fmna_code_begin)
-                0x01e112e0                . = ALIGN (0x4)
-                0x01e112e0                btstack_code_end = .
-                0x01e112e0                . = ALIGN (0x4)
+                0x01e112e4                . = ALIGN (0x4)
+                0x01e112e4                btstack_code_end = .
+                0x01e112e4                . = ALIGN (0x4)
                 0x00004424                BTSTACK_CODE_TOTAL_SIZE = (btstack_code_end - btstack_code_start)
-                0x01e112e0                . = ALIGN (0x4)
-                0x01e112e0                system_text_start = .
-                0x01e112e0                _device_node_begin = .
-                0x01e112e0                PROVIDE (device_node_begin, .)
+                0x01e112e4                . = ALIGN (0x4)
+                0x01e112e4                system_text_start = .
+                0x01e112e4                _device_node_begin = .
+                0x01e112e4                PROVIDE (device_node_begin, .)
  *(.device)
- .device        0x01e112e0        0x0 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
-                0x01e112e0                device_table
-                0x01e112e0                _device_node_end = .
-                0x01e112e0                PROVIDE (device_node_end, .)
-                0x01e112e0                config_target_begin = .
+ .device        0x01e112e4        0x0 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e112e4                device_table
+                0x01e112e4                _device_node_end = .
+                0x01e112e4                PROVIDE (device_node_end, .)
+                0x01e112e4                config_target_begin = .
                 [!provide]                PROVIDE (config_target_begin, .)
  *(.config_target)
-                0x01e112e0                config_target_end = .
+                0x01e112e4                config_target_end = .
                 [!provide]                PROVIDE (config_target_end, .)
-                0x01e112e0                system_code_begin = .
+                0x01e112e4                system_code_begin = .
  *(.system.*.text)
  .system.printf.text
-                0x01e112e0      0x8ee ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e112e4      0x8ee ..\..\..\..\cpu\bd19\tools\sdk.elf.o
  .system.lbuf.text
-                0x01e11bce      0x318 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e11bd2      0x318 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
  .system.cpu.text
-                0x01e11ee6     0x1214 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
-                0x01e12350                vFillingTaskStack
-                0x01e12380                maskrom_init
-                0x01e12f00                breakpoint_init
+                0x01e11eea     0x1214 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e12354                vFillingTaskStack
+                0x01e12384                maskrom_init
+                0x01e12f04                breakpoint_init
  .system.cbuf.text
-                0x01e130fa      0x10e ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e130fe      0x10e ..\..\..\..\cpu\bd19\tools\sdk.elf.o
  .system.event.text
-                0x01e13208      0x390 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e1320c      0x390 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
  .system.timer.text
-                0x01e13598      0x70c ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e1359c      0x70c ..\..\..\..\cpu\bd19\tools\sdk.elf.o
  .system.task.text
-                0x01e13ca4       0x4a ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e13ca8       0x4a ..\..\..\..\cpu\bd19\tools\sdk.elf.o
  .system.fs.text
-                0x01e13cee      0xc3a ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e13cf2      0xc3a ..\..\..\..\cpu\bd19\tools\sdk.elf.o
  .system.cfg_tool.text
-                0x01e14928      0x6c8 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e1492c      0x6c8 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
  .system.app_core.text
-                0x01e14ff0      0x26c ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e14ff4      0x26c ..\..\..\..\cpu\bd19\tools\sdk.elf.o
  .system.device.text
-                0x01e1525c       0xba ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e15260       0xba ..\..\..\..\cpu\bd19\tools\sdk.elf.o
  .system.ascii.text
-                0x01e15316       0x36 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e1531a       0x36 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
  .system.init.text
-                0x01e1534c      0x17a ..\..\..\..\cpu\bd19\tools\sdk.elf.o
-                0x01e1534c                boot_info_init
-                0x01e15376                main
-                0x01e154c6                system_code_end = .
-                0x01e154c8                . = ALIGN (0x4)
- *fill*         0x01e154c6        0x2 
+                0x01e15350      0x17a ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e15350                boot_info_init
+                0x01e1537a                main
+                0x01e154ca                system_code_end = .
+                0x01e154cc                . = ALIGN (0x4)
+ *fill*         0x01e154ca        0x2 
                 0x000041e6                system_code_size = (system_code_end - system_code_begin)
-                0x01e154c8                vfs_ops_begin = .
+                0x01e154cc                vfs_ops_begin = .
  *(.vfs_operations)
  .vfs_operations
-                0x01e154c8       0x74 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
-                0x01e154c8                sdfile_vfs_ops
-                0x01e1553c                vfs_ops_end = .
-                0x01e1553c                _lib_version_begin = .
+                0x01e154cc       0x74 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e154cc                sdfile_vfs_ops
+                0x01e15540                vfs_ops_end = .
+                0x01e15540                _lib_version_begin = .
                 [!provide]                PROVIDE (lib_version_begin, .)
  *(.lib_version)
- .lib_version   0x01e1553c        0x4 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
-                0x01e1553c                __version_sdfile
-                0x01e15540                _lib_version_end = .
+ .lib_version   0x01e15540        0x4 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e15540                __version_sdfile
+                0x01e15544                _lib_version_end = .
                 [!provide]                PROVIDE (lib_version_end, .)
-                0x01e15540                _initcall_begin = .
-                0x01e15540                PROVIDE (initcall_begin, .)
+                0x01e15544                _initcall_begin = .
+                0x01e15544                PROVIDE (initcall_begin, .)
  *(.initcall)
- .initcall      0x01e15540        0xc ..\..\..\..\cpu\bd19\tools\sdk.elf.o
-                0x01e15540                __initcall_trim_timer_add
-                0x01e15544                __initcall_app_update_init
-                0x01e15548                __initcall_user_timer_init
-                0x01e1554c                _initcall_end = .
-                0x01e1554c                PROVIDE (initcall_end, .)
-                0x01e1554c                _early_initcall_begin = .
-                0x01e1554c                PROVIDE (early_initcall_begin, .)
+ .initcall      0x01e15544        0xc ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e15544                __initcall_trim_timer_add
+                0x01e15548                __initcall_app_update_init
+                0x01e1554c                __initcall_user_timer_init
+                0x01e15550                _initcall_end = .
+                0x01e15550                PROVIDE (initcall_end, .)
+                0x01e15550                _early_initcall_begin = .
+                0x01e15550                PROVIDE (early_initcall_begin, .)
  *(.early.initcall)
  .early.initcall
-                0x01e1554c        0x8 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
-                0x01e1554c                __initcall_sys_event_init
-                0x01e15550                __initcall_sdfile_init
-                0x01e15554                _early_initcall_end = .
-                0x01e15554                PROVIDE (early_initcall_end, .)
-                0x01e15554                _late_initcall_begin = .
-                0x01e15554                PROVIDE (late_initcall_begin, .)
+                0x01e15550        0x8 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e15550                __initcall_sys_event_init
+                0x01e15554                __initcall_sdfile_init
+                0x01e15558                _early_initcall_end = .
+                0x01e15558                PROVIDE (early_initcall_end, .)
+                0x01e15558                _late_initcall_begin = .
+                0x01e15558                PROVIDE (late_initcall_begin, .)
  *(.late.initcall)
  .late.initcall
-                0x01e15554        0x8 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
-                0x01e15554                __initcall_check_otp_data
-                0x01e15558                __initcall_sdk_meky_check
-                0x01e1555c                _late_initcall_end = .
-                0x01e1555c                PROVIDE (late_initcall_end, .)
-                0x01e1555c                _platform_initcall_begin = .
-                0x01e1555c                PROVIDE (platform_initcall_begin, .)
+                0x01e15558        0x8 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e15558                __initcall_check_otp_data
+                0x01e1555c                __initcall_sdk_meky_check
+                0x01e15560                _late_initcall_end = .
+                0x01e15560                PROVIDE (late_initcall_end, .)
+                0x01e15560                _platform_initcall_begin = .
+                0x01e15560                PROVIDE (platform_initcall_begin, .)
  *(.platform.initcall)
  .platform.initcall
-                0x01e1555c        0x4 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
-                0x01e1555c                __initcall_syscfg_tools_init
-                0x01e15560                _platform_initcall_end = .
-                0x01e15560                PROVIDE (platform_initcall_end, .)
-                0x01e15560                _module_initcall_begin = .
-                0x01e15560                PROVIDE (module_initcall_begin, .)
+                0x01e15560        0x4 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e15560                __initcall_syscfg_tools_init
+                0x01e15564                _platform_initcall_end = .
+                0x01e15564                PROVIDE (platform_initcall_end, .)
+                0x01e15564                _module_initcall_begin = .
+                0x01e15564                PROVIDE (module_initcall_begin, .)
  *(.module.initcall)
-                0x01e15560                _module_initcall_end = .
-                0x01e15560                PROVIDE (module_initcall_end, .)
-                0x01e15560                _sys_event_handler_begin = .
-                0x01e15560                PROVIDE (sys_event_handler_begin, .)
+                0x01e15564                _module_initcall_end = .
+                0x01e15564                PROVIDE (module_initcall_end, .)
+                0x01e15564                _sys_event_handler_begin = .
+                0x01e15564                PROVIDE (sys_event_handler_begin, .)
  *(.sys_event.4.handler)
  *(.sys_event.3.handler)
  *(.sys_event.2.handler)
  *(.sys_event.1.handler)
  *(.sys_event.0.handler)
-                0x01e15560                _sys_event_handler_end = .
-                0x01e15560                PROVIDE (sys_event_handler_end, .)
-                0x01e15560                _syscfg_arg_begin = .
+                0x01e15564                _sys_event_handler_end = .
+                0x01e15564                PROVIDE (sys_event_handler_end, .)
+                0x01e15564                _syscfg_arg_begin = .
                 [!provide]                PROVIDE (syscfg_arg_begin, .)
  *(.syscfg.arg)
-                0x01e15560                _syscfg_arg_end = .
+                0x01e15564                _syscfg_arg_end = .
                 [!provide]                PROVIDE (syscfg_arg_end, .)
-                0x01e15560                _syscfg_handler_begin = .
+                0x01e15564                _syscfg_handler_begin = .
                 [!provide]                PROVIDE (syscfg_handler_begin, .)
  *(.syscfg.handler)
-                0x01e15560                _syscfg_handler_end = .
+                0x01e15564                _syscfg_handler_end = .
                 [!provide]                PROVIDE (syscfg_handler_end, .)
-                0x01e15560                _syscfg_ops_begin = .
-                0x01e15560                PROVIDE (syscfg_ops_begin, .)
+                0x01e15564                _syscfg_ops_begin = .
+                0x01e15564                PROVIDE (syscfg_ops_begin, .)
  *(.syscfg.2.ops)
- .syscfg.2.ops  0x01e15560       0x1c ..\..\..\..\cpu\bd19\tools\sdk.elf.o
-                0x01e15560                cfg_btif
+ .syscfg.2.ops  0x01e15564       0x1c ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e15564                cfg_btif
  *(.syscfg.1.ops)
- .syscfg.1.ops  0x01e1557c       0x1c ..\..\..\..\cpu\bd19\tools\sdk.elf.o
-                0x01e1557c                cfg_vm
+ .syscfg.1.ops  0x01e15580       0x1c ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e15580                cfg_vm
  *(.syscfg.0.ops)
- .syscfg.0.ops  0x01e15598       0x1c ..\..\..\..\cpu\bd19\tools\sdk.elf.o
-                0x01e15598                cfg_bin
-                0x01e155b4                _syscfg_ops_end = .
-                0x01e155b4                PROVIDE (syscfg_ops_end, .)
-                0x01e155b4                _server_info_begin = .
+ .syscfg.0.ops  0x01e1559c       0x1c ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e1559c                cfg_bin
+                0x01e155b8                _syscfg_ops_end = .
+                0x01e155b8                PROVIDE (syscfg_ops_end, .)
+                0x01e155b8                _server_info_begin = .
                 [!provide]                PROVIDE (server_info_begin, .)
  *(.server_info)
-                0x01e155b4                _server_info_end = .
+                0x01e155b8                _server_info_end = .
                 [!provide]                PROVIDE (server_info_end, .)
-                0x01e155b4                _bus_device_begin = .
+                0x01e155b8                _bus_device_begin = .
                 [!provide]                PROVIDE (bus_device_begin, .)
  *(.bus_device)
-                0x01e155b4                _bus_device_end = .
+                0x01e155b8                _bus_device_end = .
                 [!provide]                PROVIDE (bus_device_end, .)
-                0x01e155b4                _sys_power_hal_ops_begin = .
+                0x01e155b8                _sys_power_hal_ops_begin = .
                 [!provide]                PROVIDE (sys_power_hal_ops_begin, .)
  *(.sys_power_hal_ops)
-                0x01e155b4                _sys_power_hal_ops_end = .
+                0x01e155b8                _sys_power_hal_ops_end = .
                 [!provide]                PROVIDE (sys_power_hal_ops_end, .)
-                0x01e155b4                . = ALIGN (0x4)
-                0x01e155b4                lp_target_begin = .
+                0x01e155b8                . = ALIGN (0x4)
+                0x01e155b8                lp_target_begin = .
                 [!provide]                PROVIDE (lp_target_begin, .)
  *(.lp_target)
- .lp_target     0x01e155b4       0x9c ..\..\..\..\cpu\bd19\tools\sdk.elf.o
-                0x01e155b4                pwm_demo_lp_target
-                0x01e155c0                audio_tone_lp_target
-                0x01e155cc                tone_dec_lp_target
-                0x01e155d8                bt_test_lp_target
-                0x01e155e4                key_lp_target
-                0x01e155f0                plll_trim_lp_target
-                0x01e155fc                ota_lp_target
-                0x01e15608                multi_state_lp_target
-                0x01e15614                __wakeup_is_idle_target
-                0x01e15620                usb_dev_lp_target
-                0x01e1562c                usr_systimer_lp_target
-                0x01e15638                btstack_lowpower_target
-                0x01e15644                ble_slave_multlp_target
-                0x01e15650                lp_target_end = .
+ .lp_target     0x01e155b8       0x9c ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e155b8                pwm_demo_lp_target
+                0x01e155c4                audio_tone_lp_target
+                0x01e155d0                tone_dec_lp_target
+                0x01e155dc                bt_test_lp_target
+                0x01e155e8                key_lp_target
+                0x01e155f4                plll_trim_lp_target
+                0x01e15600                ota_lp_target
+                0x01e1560c                multi_state_lp_target
+                0x01e15618                __wakeup_is_idle_target
+                0x01e15624                usb_dev_lp_target
+                0x01e15630                usr_systimer_lp_target
+                0x01e1563c                btstack_lowpower_target
+                0x01e15648                ble_slave_multlp_target
+                0x01e15654                lp_target_end = .
                 [!provide]                PROVIDE (lp_target_end, .)
-                0x01e15650                . = ALIGN (0x4)
-                0x01e15650                deepsleep_target_begin = .
+                0x01e15654                . = ALIGN (0x4)
+                0x01e15654                deepsleep_target_begin = .
                 [!provide]                PROVIDE (deepsleep_target_begin, .)
  *(.deepsleep_target)
  .deepsleep_target
-                0x01e15650       0x48 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
-                0x01e15650                uart
-                0x01e1565c                clock_sfc
-                0x01e15668                tmr
-                0x01e15674                vm_sfc
-                0x01e15680                os
-                0x01e1568c                bt
-                0x01e15698                deepsleep_target_end = .
+                0x01e15654       0x48 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e15654                uart
+                0x01e15660                clock_sfc
+                0x01e1566c                tmr
+                0x01e15678                vm_sfc
+                0x01e15684                os
+                0x01e15690                bt
+                0x01e1569c                deepsleep_target_end = .
                 [!provide]                PROVIDE (deepsleep_target_end, .)
-                0x01e15698                crypto_begin = .
+                0x01e1569c                crypto_begin = .
  *(.crypto_ecdh_code)
  *(.crypto_ecdh_const)
  *(.crypto_bigint_code)
@@ -1827,38 +1827,38 @@ END GROUP
  *(.hash_sample_const)
  *(.aes_cmac_sample_code)
  *(.aes_cmac_sample_const)
-                0x01e15698                crypto_end = .
+                0x01e1569c                crypto_end = .
                 0x00000000                crypto_size = (. - crypto_begin)
  *(.mem_code)
  *(.mem_const)
  *(.os_port_code)
  *(.os_port_const)
  *(.math_fast_funtion_code)
-                0x01e15698                __movable_function_start = .
+                0x01e1569c                __movable_function_start = .
  *(movable.text.*)
  *(movable.stub.*)
  *(movable.region.*)
-                0x01e15698                __movable_function_end = .
+                0x01e1569c                __movable_function_end = .
                 0x00000000                __movable_function_size = (__movable_function_end - __movable_function_start)
-                0x01e15698                system_text_end = .
+                0x01e1569c                system_text_end = .
                 0x000043b8                system_code_total_size = (system_text_end - system_text_start)
-                0x01e15698                . = ALIGN (0x4)
-                0x01e15698                update_target_begin = .
+                0x01e1569c                . = ALIGN (0x4)
+                0x01e1569c                update_target_begin = .
                 [!provide]                PROVIDE (update_target_begin, .)
  *(.update_target)
  .update_target
-                0x01e15698        0x8 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
-                0x01e15698                ble_update_target
-                0x01e156a0                update_target_end = .
+                0x01e1569c        0x8 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e1569c                ble_update_target
+                0x01e156a4                update_target_end = .
                 [!provide]                PROVIDE (update_target_end, .)
-                0x01e156a0                . = ALIGN (0x4)
+                0x01e156a4                . = ALIGN (0x4)
  *(.LOG_TAG_CONST*)
  *(.rodata*)
  .rodata.str1.1
-                0x01e156a0     0x39bb ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+                0x01e156a4     0x39bb ..\..\..\..\cpu\bd19\tools\sdk.elf.o
                                0x3a36 (size before relaxing)
- .rodata.cst4   0x01e1905b        0xc ..\..\..\..\cpu\bd19\tools\sdk.elf.o
- *fill*         0x01e19067       0x19 
+ .rodata.cst4   0x01e1905f        0xc ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+ *fill*         0x01e1906b       0x15 
  .rodata        0x01e19080      0x8fc ..\..\..\..\cpu\bd19\tools\sdk.elf.o
  .rodata.cst8   0x01e1997c       0x28 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
  .rodata.cst16  0x01e199a4       0x30 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
@@ -2791,12 +2791,12 @@ OUTPUT(..\..\..\..\cpu\bd19\tools\sdk.elf elf32-q32s)
 .debug_frame    0x00000000     0x7410
  .debug_frame   0x00000000     0x7410 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
 
-.debug_line     0x00000000    0x3ecf7
- .debug_line    0x00000000    0x3ead8 ..\..\..\..\cpu\bd19\tools\sdk.elf.o
- .debug_line    0x0003ead8      0x104 ../../../../cpu/bd19/liba/cpu.a(startup.S.o)
- .debug_line    0x0003ebdc       0xc3 ../../../../cpu/bd19/liba/system.a(port_asm_mmu.S.o)
- .debug_line    0x0003ec9f       0x2c ../../../../cpu/bd19/liba/btctrler.a(version.z.o)
- .debug_line    0x0003eccb       0x2c ../../../../cpu/bd19/liba/update.a(version.z.o)
+.debug_line     0x00000000    0x3ecfe
+ .debug_line    0x00000000    0x3eadf ..\..\..\..\cpu\bd19\tools\sdk.elf.o
+ .debug_line    0x0003eadf      0x104 ../../../../cpu/bd19/liba/cpu.a(startup.S.o)
+ .debug_line    0x0003ebe3       0xc3 ../../../../cpu/bd19/liba/system.a(port_asm_mmu.S.o)
+ .debug_line    0x0003eca6       0x2c ../../../../cpu/bd19/liba/btctrler.a(version.z.o)
+ .debug_line    0x0003ecd2       0x2c ../../../../cpu/bd19/liba/update.a(version.z.o)
 
 .debug_aranges  0x00000000       0x48
  .debug_aranges
