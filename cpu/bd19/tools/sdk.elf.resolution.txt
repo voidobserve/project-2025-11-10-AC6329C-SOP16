@@ -955,7 +955,6 @@ obj/Release/apps/common/third_party_profile/jieli/gatt_common/le_gatt_client.o
 -r=obj/Release/apps/common/third_party_profile/jieli/gatt_common/le_gatt_client.o,ble_comm_dev_get_idle_index,l
 -r=obj/Release/apps/common/third_party_profile/jieli/gatt_common/le_gatt_client.o,sys_timeout_del,l
 -r=obj/Release/apps/common/third_party_profile/jieli/gatt_common/le_gatt_client.o,sys_timeout_add,l
--r=obj/Release/apps/common/third_party_profile/jieli/gatt_common/le_gatt_client.o,printf,l
 -r=obj/Release/apps/common/third_party_profile/jieli/gatt_common/le_gatt_client.o,rf24g_scan,l
 -r=obj/Release/apps/common/third_party_profile/jieli/gatt_common/le_gatt_client.o,user_client_init,l
 -r=obj/Release/apps/common/third_party_profile/jieli/gatt_common/le_gatt_client.o,user_client_set_search_complete,l
@@ -2434,7 +2433,6 @@ obj/Release/apps/user_app/protocol/dp_data_tran.o
 obj/Release/apps/user_app/rf24g_key/rf24g_app.o
 -r=obj/Release/apps/user_app/rf24g_key/rf24g_app.o,RF24G_Key_Long_Scan,pl
 -r=obj/Release/apps/user_app/rf24g_key/rf24g_app.o,rf24g_scan,pl
--r=obj/Release/apps/user_app/rf24g_key/rf24g_app.o,memcpy,l
 -r=obj/Release/apps/user_app/rf24g_key/rf24g_app.o,RF24G_Key_Handle,pl
 -r=obj/Release/apps/user_app/rf24g_key/rf24g_app.o,printf,l
 -r=obj/Release/apps/user_app/rf24g_key/rf24g_app.o,ls_ledStrip_switch,l

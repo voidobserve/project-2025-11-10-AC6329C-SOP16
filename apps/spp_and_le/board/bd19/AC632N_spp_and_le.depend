@@ -34225,7 +34225,7 @@
 	"typedef.h"
 	"asm/adc_api.h"
 
-1762762533 d:\project\99-项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\user_app\rf24g_key\rf24g_app.h
+1789096323 d:\project\99-项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\user_app\rf24g_key\rf24g_app.h
 	"board_ac632n_demo_cfg.h"
 
 1762762534 d:\project\99-项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\include_lib\driver\cpu\bd19\asm\ctmu.h
@@ -35314,7 +35314,7 @@
 	"mbedtls/platform.h"
 	<stdlib.h>
 
-1762762533 source:d:\project\99-项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\common\third_party_profile\jieli\gatt_common\le_gatt_client.c
+1789096766 source:d:\project\99-项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\common\third_party_profile\jieli\gatt_common\le_gatt_client.c
 	"system/app_core.h"
 	"system/includes.h"
 	"app_config.h"
@@ -36403,7 +36403,7 @@
 	<stdint.h>
 	"app_config.h"
 
-1786611600 source:d:\project\99-项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\user_app\rf24g_key\rf24g_app.c
+1789096701 source:d:\project\99-项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\user_app\rf24g_key\rf24g_app.c
 	"system/includes.h"
 	"task.h"
 	"event.h"
@@ -36412,7 +36412,7 @@
 	"rf24g_app.h"
 	"WS2812FX.H"
 	"led_strip_sys.h"
-	"led_strip_sys.h"
+	"user_config.h"
 
 1762930852 source:d:\project\99-项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\user_app\save_flash\save_flash.c
 	"system/includes.h"
@@ -37894,4 +37894,6 @@
 	"norflash.h"
 	"debug.h"
 	"uart_update.h"
+
+1789097505 d:\project\99-项目\t--天奕\2025-11-10-天奕-rgbw户外光纤-遥控器（手电筒）-ac6329c-sop16\code\project-2025-11-10-ac6329c-sop16\apps\user_app\user_config.h
 

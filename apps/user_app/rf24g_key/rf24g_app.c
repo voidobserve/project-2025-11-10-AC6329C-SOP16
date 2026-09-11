@@ -8,7 +8,7 @@
 #include "WS2812FX.H"
 #include "led_strip_sys.h"
 
-#include "led_strip_sys.h"
+#include "user_config.h"
 
 #if (TCFG_RF24GKEY_ENABLE)
 
@@ -20,8 +20,8 @@
 =================================================================*/
 
 // 天奕2.4G遥控
-#define HEADER1 0X55
-#define HEADER2 0XAA
+#define HEADER1 0x5E
+#define HEADER2 0X01
 
 rf24g_ins_t rf24g_ins; // 2.4g遥控数据包格式
 
@@ -53,6 +53,7 @@ static u8 Get_24G_KeyValue()
     {
         is_rf24g_.rf24g_rx_flag = 0;
 
+#if 0
         if ((is_rf24g_.last_dynamic_code != rf24g_ins.dynamic_code) && rf24g_ins.remoter_id == 0x00)
         {
 
@@ -78,6 +79,14 @@ static u8 Get_24G_KeyValue()
                 return rf24g_ins.key_v; // 当前2.4G架构无用
             }
         }
+#endif
+
+        if((is_rf24g_.last_dynamic_code != rf24g_ins.dynamic_code ) ) { 
+            is_rf24g_.last_key_v = rf24g_ins.key_v;
+            is_rf24g_.last_dynamic_code = rf24g_ins.dynamic_code;
+            return rf24g_ins.key_v;   //当前2.4G架构无用
+        }
+
     }
     return NO_KEY;
 }
@@ -111,11 +120,19 @@ void RF24G_Key_Long_Scan(void)
 // 底层按键扫描，由__resolve_adv_report()调用
 void rf24g_scan(u8 *pBuf)
 {
+#if 0    
     rf24g_ins_t *p = (rf24g_ins_t *)pBuf;
     if (p->header1 == HEADER1 && p->header2 == HEADER2)
     {
         // printf_buf(pBuf,sizeof(rf24g_ins_t));
         memcpy((u8 *)&rf24g_ins, pBuf, sizeof(rf24g_ins_t));
+        is_rf24g_.rf24g_rx_flag = 1;
+    }
+#endif
+
+    if (pBuf[0] == HEADER1 && pBuf[1] == HEADER2) {
+        rf24g_ins.key_v = pBuf[2];
+        rf24g_ins.dynamic_code = pBuf[4]; 
         is_rf24g_.rf24g_rx_flag = 1;
     }
 }
@@ -141,7 +158,7 @@ void RF24G_Key_Handle(void)
         is_rf24g_.last_key_v = NO_KEY;
         is_rf24g_.clink_delay_up = 0;
         is_rf24g_.long_press_cnt = 0;
-        printf(" ------------------------duanna key_value = %x", key_value);
+        printf("key val == %02x\n", (u16)key_value);
 
         /*  code  */
 
@@ -408,7 +425,7 @@ void RF24G_Key_Handle(void)
             return;
         is_rf24g_.last_key_v = NO_KEY;
         /*  因为执行这里，清了键值，而长按时，1s才获取一次键值 */
-        printf(" ================================longkey_value = %d", key_value);
+        printf("key long == %02x\n", (u16)key_value);
 
 #if SUPPORT_LONG
 
