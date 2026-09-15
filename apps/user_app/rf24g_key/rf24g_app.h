@@ -50,62 +50,30 @@ struct RF24G_PARA{
 
 
 
-// #define RF24_SPEED_BRIGHT_SUB       0x02	
-// #define RF24_SPEED_BRIGHT_PLUS      0x03	
-// #define RF24_ON_OFF                 0x08	
-// #define RF24_RED                    0x04
-// #define RF24_GREEN                  0x05	
-// #define RF24_BLUE                   0x14	
-// #define RF24_YELLOW                 0x06	
-// #define RF24_AZURE                  0x01	
-// #define RF24_ROSE_RED               0x0E
-// #define RF24_WHITE                   0x15	
-// #define RF24_WARM_WHITE              0x0F	
-// #define RF24_ALL_MODE                0x09	
-// #define RF24_SEVEN_COLOR_GRADUAL     0x16	
-// #define RF24_SEVEN_COLOR_BREATHE     0x10	
-// #define RF24_SEVEN_COLOR_JUMP        0x0A	
-// #define RF24_STEMPMOTOR_SPEED        0x17	
-// #define RF24_SOUND_ONE               0x11  //七彩？流星？声控
-// #define RF24_SOUND_TWO               0x0B	 //七彩？流星？声控
-// #define RF24_ONE_TOW_METEOR          0x18	
-// #define RF24_METEOR_SOUND_ONE_TWO    0x12
-// #define RF24_DIRECTION               0x0C
-// #define RF24_METEOR_SPEED            0x13
-// #define RF24_METEOR_FREQUENCY        0x0D	
-// #define RF24_METEOR_TAIL             0x07	
-
-#define RF24_SPEED_BRIGHT_SUB       0x08	
-#define RF24_SPEED_BRIGHT_PLUS      0x0c	
-#define RF24_ON_OFF                 0x07	
-
-#define RF24_RED                    0x10
-#define RF24_GREEN                  0x14	
-#define RF24_BLUE                   0x05	
-
-#define RF24_YELLOW                 0x18	
-#define RF24_AZURE                  0x1c	
-#define RF24_ROSE_RED               0x06
-
-#define RF24_WHITE                   0x09	
-#define RF24_WARM_WHITE              0x0a	
-#define RF24_ALL_MODE                0x0b	
-
-#define RF24_SEVEN_COLOR_GRADUAL     0x0d	
-#define RF24_SEVEN_COLOR_BREATHE     0x0e	
-#define RF24_SEVEN_COLOR_JUMP        0x0f	
-
-#define RF24_STEMPMOTOR_SPEED        0x11	
-#define RF24_SOUND_ONE               0x12  //七彩？流星？声控
-#define RF24_SOUND_TWO               0x13	 //七彩？流星？声控
-
-#define RF24_ONE_TOW_METEOR          0x15	
-#define RF24_METEOR_SOUND_ONE_TWO    0x16
-#define RF24_DIRECTION               0x17
-
-#define RF24_METEOR_SPEED            0x19
-#define RF24_METEOR_FREQUENCY        0x1a	
-#define RF24_METEOR_TAIL             0x1b	
+#define RF24_SPEED_BRIGHT_SUB       0x02	
+#define RF24_SPEED_BRIGHT_PLUS      0x03	
+#define RF24_ON_OFF                 0x08	
+#define RF24_RED                    0x04
+#define RF24_GREEN                  0x05	
+#define RF24_BLUE                   0x14	
+#define RF24_YELLOW                 0x06	
+#define RF24_AZURE                  0x01	
+#define RF24_ROSE_RED               0x0E
+#define RF24_WHITE                   0x15	
+#define RF24_WARM_WHITE              0x0F	
+#define RF24_ALL_MODE                0x09	
+#define RF24_SEVEN_COLOR_GRADUAL     0x16	
+#define RF24_SEVEN_COLOR_BREATHE     0x10	
+#define RF24_SEVEN_COLOR_JUMP        0x0A	
+#define RF24_STEMPMOTOR_SPEED        0x17	
+#define RF24_SOUND_ONE               0x11  //七彩？流星？声控
+#define RF24_SOUND_TWO               0x0B	 //七彩？流星？声控
+#define RF24_ONE_TOW_METEOR          0x18	
+#define RF24_METEOR_SOUND_ONE_TWO    0x12
+#define RF24_DIRECTION               0x0C
+#define RF24_METEOR_SPEED            0x13
+#define RF24_METEOR_FREQUENCY        0x0D	
+#define RF24_METEOR_TAIL             0x07	
 
 
 
