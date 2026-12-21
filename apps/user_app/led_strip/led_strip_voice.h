@@ -3,9 +3,4 @@
 
 #include "led_strand_effect.h"
 
-
-
-
 #endif
-
-

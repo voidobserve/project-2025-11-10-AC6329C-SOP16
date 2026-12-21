@@ -4,11 +4,11 @@
 #include "Adafruit_NeoPixel.H"
 #include "led_strand_effect.h"
 
-#define MAX_BRIGHT_RANK 10
-#define MAX_SPEED_RANK 10
+#define MAX_BRIGHT_RANK  10
+#define MAX_SPEED_RANK   10
 #define MIN_BRIGHT_VALUE 10
-#define MIN_SLOW_SPEED 500
-#define MAX_FAST_SPEED 10
+#define MIN_SLOW_SPEED   500
+#define MAX_FAST_SPEED   10
 
 #if (LED_STRIP_TYPE == TYPE_Fiber_optic_lights)
 #define MAX_MUSIC_EFFECT_NUMBER (4)
@@ -54,7 +54,7 @@ void fc_data_init(void)
     fc_effect.app_star_speed = 100;
     fc_effect.meteor_period = 8;                           // 默认8秒  周期值
     fc_effect.period_cnt = fc_effect.meteor_period * 1000; // ms,运行时的计数器
-    fc_effect.mode_cycle = 0;                              // 模式完成一个循环的标志
+    fc_effect.mode_cycle = 0; // 模式完成一个循环的标志
     fc_effect.star_speed_index = 0;
 
     // 电机
@@ -78,11 +78,9 @@ void soft_turn_on_the_light(void) // 软开灯处理
 
     motor_Init();
 
-    if (DEVICE_ON == fc_effect.motor_on_off)
-    {
+    if (DEVICE_ON == fc_effect.motor_on_off) {
         // 如果在开机前，电机是开着的，则恢复电机在开机前的状态
-        if (6 == fc_effect.base_ins.mode)
-        {
+        if (6 == fc_effect.base_ins.mode) {
             // 如果电机的模式是6（关闭），则改为4
             fc_effect.base_ins.mode = 4;
         }
@@ -122,11 +120,10 @@ void soft_turn_off_lights(void) // 软关灯处理
  *
  *********************************************************/
 const u8 led_b_array[MAX_BRIGHT_RANK] = {
-    MIN_BRIGHT_VALUE, 50, 75, 100, 125,
-    150, 175, 200, 225, 255}; // 0-255
+    MIN_BRIGHT_VALUE, 50, 75, 100, 125, 150, 175, 200, 225, 255}; // 0-255
 const u16 led_speed_array[MAX_SPEED_RANK] = {
-    MAX_FAST_SPEED, 100, 150, 200, 250,
-    300, 350, 400, 450, MIN_SLOW_SPEED}; // 0-500
+    MAX_FAST_SPEED, 100, 150, 200, 250, 300, 350, 400, 450,
+    MIN_SLOW_SPEED}; // 0-500
 
 /**
  * @brief  APP设置亮度
@@ -136,8 +133,7 @@ const u16 led_speed_array[MAX_SPEED_RANK] = {
 void app_set_bright(u8 tp_b)
 {
 
-    if (fc_effect.Now_state == IS_STATIC)
-    {
+    if (fc_effect.Now_state == IS_STATIC) {
         if (tp_b < MIN_BRIGHT_VALUE)
             tp_b = MIN_BRIGHT_VALUE;
         fc_effect.b = tp_b * 255 / 100;
@@ -168,12 +164,11 @@ u16 get_max_sp(void)
  */
 void app_set_speed(u8 tp_speed)
 {
-    if (fc_effect.Now_state == IS_light_scene)
-    {
-        fc_effect.dream_scene.speed = MIN_SLOW_SPEED - (MIN_SLOW_SPEED * tp_speed / 100);
+    if (fc_effect.Now_state == IS_light_scene) {
+        fc_effect.dream_scene.speed =
+            MIN_SLOW_SPEED - (MIN_SLOW_SPEED * tp_speed / 100);
         fc_effect.app_speed = tp_speed;
-        if (fc_effect.dream_scene.speed <= get_max_sp())
-        {
+        if (fc_effect.dream_scene.speed <= get_max_sp()) {
             fc_effect.dream_scene.speed = get_max_sp();
         }
         set_fc_effect();
@@ -188,8 +183,7 @@ void app_set_speed(u8 tp_speed)
 void ls_add_bright(void)
 {
 
-    if (fc_effect.Now_state == IS_STATIC)
-    {
+    if (fc_effect.Now_state == IS_STATIC) {
         if (fc_effect.ls_b < (MAX_BRIGHT_RANK - 1))
             fc_effect.ls_b++;
         fc_effect.app_b = (fc_effect.ls_b + 1) * 10;
@@ -208,8 +202,7 @@ void ls_add_bright(void)
  */
 void ls_sub_bright(void)
 {
-    if (fc_effect.Now_state == IS_STATIC)
-    {
+    if (fc_effect.Now_state == IS_STATIC) {
         if (fc_effect.ls_b > 0)
             fc_effect.ls_b--;
 
@@ -228,8 +221,7 @@ void ls_sub_bright(void)
  */
 void ls_add_speed(void)
 {
-    if (fc_effect.Now_state == IS_light_scene)
-    {
+    if (fc_effect.Now_state == IS_light_scene) {
 
         if (fc_effect.ls_speed > 0)
             fc_effect.ls_speed--;
@@ -249,8 +241,7 @@ void ls_add_speed(void)
 void ls_sub_speed(void)
 {
 
-    if (fc_effect.Now_state == IS_light_scene)
-    {
+    if (fc_effect.Now_state == IS_light_scene) {
 
         if (fc_effect.ls_speed < (MAX_SPEED_RANK - 1))
             fc_effect.ls_speed++;
@@ -281,8 +272,7 @@ void app_set_sensitive(u8 tp_s)
 void ls_add_sensitive(void)
 {
     u8 sen_gap = 10;
-    if (fc_effect.Now_state == IS_light_music)
-    {
+    if (fc_effect.Now_state == IS_light_music) {
         if (fc_effect.music.s < (100 - sen_gap))
             fc_effect.music.s += sen_gap;
     }
@@ -299,8 +289,7 @@ void ls_sub_sensitive(void)
 {
 
     u8 sen_gap = 10;
-    if (fc_effect.Now_state == IS_light_music)
-    {
+    if (fc_effect.Now_state == IS_light_music) {
         if (fc_effect.music.s > sen_gap)
             fc_effect.music.s -= sen_gap;
     }
@@ -313,17 +302,14 @@ void ls_sub_sensitive(void)
  */
 void ls_add_music_effect(void)
 {
-    if (fc_effect.music.m < (MAX_MUSIC_EFFECT_NUMBER - 1))
-    {
+    if (fc_effect.music.m < (MAX_MUSIC_EFFECT_NUMBER - 1)) {
         fc_effect.music.m++;
         printf("fc_effect.music.m = %d", fc_effect.music.m);
 
         fc_effect.Now_state = IS_light_music;
         set_fc_effect();
         fb_led_music_mode();
-    }
-    else if (fc_effect.music.m == 3)
-    {
+    } else if (fc_effect.music.m == 3) {
         fc_effect.Now_state = IS_light_music;
         set_fc_effect();
         fb_led_music_mode();
@@ -336,16 +322,13 @@ void ls_add_music_effect(void)
  */
 void ls_sub_music_effect(void)
 {
-    if (fc_effect.music.m > 0)
-    {
+    if (fc_effect.music.m > 0) {
         fc_effect.music.m--;
         fc_effect.Now_state = IS_light_music;
         printf("fc_effect.music.m = %d", fc_effect.music.m);
         set_fc_effect();
         fb_led_music_mode();
-    }
-    else if (fc_effect.music.m == 0)
-    {
+    } else if (fc_effect.music.m == 0) {
 
         fc_effect.Now_state = IS_light_music;
 
@@ -360,29 +343,18 @@ void ls_sub_music_effect(void)
  */
 void ls_ledStrip_switch(void)
 {
-    fc_effect.on_off_flag == DEVICE_ON ? soft_turn_off_lights() : soft_turn_on_the_light();
+    fc_effect.on_off_flag == DEVICE_ON ? soft_turn_off_lights()
+                                       : soft_turn_on_the_light();
 }
 
 // 和通信协议对应
-u8 RGBsequence_map[6] =
-    {
-        NEO_RGB,
-        NEO_RBG,
-        NEO_GRB,
-        NEO_GBR,
-        NEO_BRG,
-        NEO_BGR,
+u8 RGBsequence_map[6] = {
+    NEO_RGB, NEO_RBG, NEO_GRB, NEO_GBR, NEO_BRG, NEO_BGR,
 };
 
 // 和通信协议对应
-u8 RGBWsequence_map[6] =
-    {
-        NEO_RGBW,
-        NEO_RBGW,
-        NEO_GRBW,
-        NEO_GBRW,
-        NEO_BRGW,
-        NEO_BGRW,
+u8 RGBWsequence_map[6] = {
+    NEO_RGBW, NEO_RBGW, NEO_GRBW, NEO_GBRW, NEO_BRGW, NEO_BGRW,
 };
 /**
  * @brief APP设置RGB顺序
@@ -392,8 +364,7 @@ u8 RGBWsequence_map[6] =
 void app_set_RGBsequence(u8 tp_s)
 {
 
-    if (tp_s < 6)
-    {
+    if (tp_s < 6) {
 #if LED_STRIP_RGBW
         fc_effect.sequence = RGBWsequence_map[tp_s];
 #elif LED_STRIP_RGB
@@ -412,7 +383,8 @@ void app_set_RGBsequence(u8 tp_s)
  */
 void set_music_type(u8 tp_ty)
 {
-    tp_ty == 1 ? (fc_effect.music.m_type = EXTERIOR_MIC) : (fc_effect.music.m_type = PHONE_MIC);
+    tp_ty == 1 ? (fc_effect.music.m_type = EXTERIOR_MIC)
+               : (fc_effect.music.m_type = PHONE_MIC);
 }
 
 /**
@@ -428,23 +400,10 @@ void app_set_music_mode(u8 tp_m)
     set_fc_effect();
 }
 
-/**
- * @brief 遥控选择音乐效果
- *
- */
-void ls_set_music_mode(void)
-{
-    fc_effect.music.m++;
-    fc_effect.music.m %= MAX_MUSIC_EFFECT_NUMBER;
-    fc_effect.Now_state = IS_light_music;
-    set_fc_effect();
-}
-
 void ls_pause_and_play(void)
 {
 
-    if (fc_effect.Now_state == IS_light_scene)
-    {
+    if (fc_effect.Now_state == IS_light_scene) {
         void WS2812FX_play(void);
         void WS2812FX_pause();
         extern uint8_t _running;
@@ -463,18 +422,15 @@ void ls_pause_and_play(void)
 
 // 时间递减
 // sub:减数，ms
-// 放在了while循环，10ms减一次
+// 由10ms软件定时器调用，每次减10ms
 // fc_effect.meteor_period = 8;//默认8秒  周期值
 // fc_effect.period_cnt = fc_effect.meteor_period*1000;  //ms,运行时的计数器 8000ms
 void meteor_period_sub(void)
 {
 
-    if (fc_effect.period_cnt > 10)
-    {
+    if (fc_effect.period_cnt > 10) {
         fc_effect.period_cnt -= 10;
-    }
-    else
-    {
+    } else {
         fc_effect.period_cnt = 0; // 计数器清零
         if (fc_effect.mode_cycle) // 模式循环完成，更新
         {
@@ -502,8 +458,7 @@ u8 get_effect_p(void)
 void app_set_meteor_pro(u8 tp_p)
 {
 
-    if (tp_p >= 2 && tp_p <= 20)
-    {
+    if (tp_p >= 2 && tp_p <= 20) {
         fc_effect.meteor_period = tp_p;
         fc_effect.period_cnt = 0;
     }
@@ -518,14 +473,12 @@ void app_set_on_off_meteor(u8 tp_sw)
 {
 
     fc_effect.star_on_off = tp_sw;
-    if (fc_effect.star_on_off == DEVICE_ON)
-    {
+    if (fc_effect.star_on_off == DEVICE_ON) {
 
         ls_meteor_stat_effect();
     }
 
-    else
-    {
+    else {
         extern void close_metemor(void);
         WS2812FX_stop();
         WS2812FX_setSegment_colorOptions(
@@ -567,7 +520,8 @@ void app_set_mereor_speed(u8 tp_s)
     if (fc_effect.star_on_off == DEVICE_OFF)
         return;
     fc_effect.app_star_speed = tp_s;
-    fc_effect.star_speed = MAX_STAR_SEPPD * (100 - fc_effect.app_star_speed + 10) / 100;
+    fc_effect.star_speed =
+        MAX_STAR_SEPPD * (100 - fc_effect.app_star_speed + 10) / 100;
     printf(" fc_effect.star_speed=%d", fc_effect.star_speed);
     ls_meteor_stat_effect();
 }
@@ -601,12 +555,9 @@ void ls_set_star_dir(void)
 {
     if (fc_effect.star_on_off != DEVICE_ON)
         return;
-    if (fc_effect.dream_scene.direction == IS_forward)
-    {
+    if (fc_effect.dream_scene.direction == IS_forward) {
         fc_effect.dream_scene.direction = IS_back;
-    }
-    else
-    {
+    } else {
         fc_effect.dream_scene.direction = IS_forward;
     }
     ls_meteor_stat_effect();
@@ -619,16 +570,14 @@ void ls_set_star_speed(void)
     if (fc_effect.star_on_off != DEVICE_ON)
         return;
 
-    if (fc_effect.app_star_speed <= (100 - 10))
-    {
+    if (fc_effect.app_star_speed <= (100 - 10)) {
         fc_effect.app_star_speed += 10;
-    }
-    else
-    {
+    } else {
         fc_effect.app_star_speed = 10;
     }
 
-    fc_effect.star_speed = MAX_STAR_SEPPD * (100 - fc_effect.app_star_speed + 10) / 100;
+    fc_effect.star_speed =
+        MAX_STAR_SEPPD * (100 - fc_effect.app_star_speed + 10) / 100;
 
     ls_meteor_stat_effect();
     printf("fc_effect.star_speed  = %d", fc_effect.app_star_speed);
@@ -657,17 +606,14 @@ void ls_set_star_tail(void)
     u8 p;
     p = get_custom_index();
 
-    if (p == 19 || p == 20 || p == 21)
-    {
+    if (p == 19 || p == 20 || p == 21) {
         fc_effect.star_index++;
         if (fc_effect.star_index > 21)
             fc_effect.star_index = 19;
         p = fc_effect.star_index;
 
         app_set_mereor_mode(p); // 单流星
-    }
-    else
-    {
+    } else {
         app_set_mereor_mode(19);
     }
 }
@@ -681,26 +627,20 @@ void ls_set_star_tail(void)
 void ls_set_motor_speed(void)
 {
     static u8 start = 1;
-    if (fc_effect.star_speed_index < 6)
-    {
-        if (start)
-        {
+    if (fc_effect.star_speed_index < 6) {
+        if (start) {
             start = 0;
             one_wire_set_mode(4); // 360正转
             // enable_one_wire();
             os_taskq_post("msg_task", 1, MSG_SEQUENCER_ONE_WIRE_SEND_INFO);
             fc_effect.motor_on_off = DEVICE_ON;
-        }
-        else
-        {
+        } else {
 
             one_wire_set_period(motor_period[fc_effect.star_speed_index]);
             // enable_one_wire();
             os_taskq_post("msg_task", 1, MSG_SEQUENCER_ONE_WIRE_SEND_INFO);
         }
-    }
-    else
-    {
+    } else {
         start = 1;
         fc_effect.motor_on_off = DEVICE_OFF;
         one_wire_set_period(motor_period[fc_effect.star_speed_index]);
@@ -774,12 +714,9 @@ ON_OFF_FLAG get_on_off_state(void)
 
 void set_on_off_led(u8 on_off)
 {
-    if (on_off == DEVICE_ON)
-    {
+    if (on_off == DEVICE_ON) {
         soft_turn_on_the_light(); // 开灯
-    }
-    else
-    {
+    } else {
         soft_turn_off_lights(); // 关灯
     }
 }
@@ -809,18 +746,14 @@ void set_static_mode(u8 r, u8 g, u8 b)
     fc_effect.rgb.g = g;
     fc_effect.rgb.b = b;
 #if LED_STRIP_RGBW
-    if (fc_effect.rgb.r == 0xFF &&
-        fc_effect.rgb.g == 0xFF &&
-        fc_effect.rgb.b == 0xFF)
-    {
+    if (fc_effect.rgb.r == 0xFF && fc_effect.rgb.g == 0xFF &&
+        fc_effect.rgb.b == 0xFF) {
 
         fc_effect.rgb.r = 0;
         fc_effect.rgb.g = 0;
         fc_effect.rgb.b = 0;
         fc_effect.rgb.w = 255;
-    }
-    else
-    {
+    } else {
 
         fc_effect.rgb.w = 0;
     }
@@ -840,14 +773,6 @@ void set_static_mode_by_colot_param(color_t color_param)
 }
 
 /**
- * @brief APP设置暖白光的颜色
- *
- */
-void app_set_cw(void)
-{
-}
-
-/**
  * @brief 选择app上某些效果，该些效果需要是有顺序的
  *
  * @param tp_type
@@ -861,49 +786,33 @@ void ls_chose_mode_InAPP(u8 tp_type, u8 tp_m, u8 tp_h, u8 tp_t)
 
     if (tp_m == 0) // 循环加减
     {
-        if (index_cmd < tp_t)
-        {
+        if (index_cmd < tp_t) {
             index_cmd++;
-        }
-        else
-        {
+        } else {
             index_cmd = tp_h;
         }
-    }
-    else if (tp_m == 1)
-    { // 只加
+    } else if (tp_m == 1) { // 只加
 
-        if (index_cmd < tp_t)
-        {
+        if (index_cmd < tp_t) {
 
             index_cmd++;
-        }
-        else
-        {
+        } else {
             index_cmd = tp_t;
         }
-    }
-    else if (tp_m == 2)
-    { // 只减
+    } else if (tp_m == 2) { // 只减
 
-        if (index_cmd > tp_h)
-        {
+        if (index_cmd > tp_h) {
 
             index_cmd--;
-        }
-        else
-        {
+        } else {
             index_cmd = tp_h;
         }
-    }
-    else if (tp_m == 3)
-    { // 指定某个模式
+    } else if (tp_m == 3) { // 指定某个模式
 
         index_cmd = tp_h;
     }
 
-    if (tp_type == 1)
-    {
+    if (tp_type == 1) {
         uc_buff[0] = 0x04;
         uc_buff[1] = 0x02;
         uc_buff[2] = index_cmd;
@@ -917,27 +826,7 @@ void ls_chose_mode_InAPP(u8 tp_type, u8 tp_m, u8 tp_h, u8 tp_t)
 /***************************************************************************************************************************/
 /***************************************************************************************************************************/
 
-// 遥控一共10个自动mode
-#define IR_MODE_QTY 10
-/* 定义声控模式数量 */
-// 输入ir_scan_mode，用于遥控自动模式，模式+，模式-
-const u8 ir_mode[IR_MODE_QTY] = {0, 1, 4, 5, 6, 15, 12, 7, 8, 9};
-
-//  计数器，遥控自动模式，模式+,-计数
-u8 ir_mode_cnt;
-_AUTO_T ir_auto_f = IS_PAUSE;
-// 自动模式下，改变模式计数器
 u16 ir_auto_change_tcnt = 0;
-/* 定时器状态 */
-AUTO_TIME_T ir_timer_state;
-/* 定时计数器,累减,单位S */
-u16 ir_time_cnt;
-/* 本地声控模式index */
-u8 ir_local_mic_index = 0;
-/* 灵敏度：1-100 */
-u8 ir_sensitive = 0;
-/* 定时器周期1秒，单位1ms */
-#define IR_TIMER_UNIT 1000
 #define IR_CHANGE_MODE_T (10 * 1000) // 10秒换一个模式
 
 u8 auto_mode[3] = {0x04, 0x02, 0x07};
@@ -946,66 +835,17 @@ u8 auto_mode[3] = {0x04, 0x02, 0x07};
 void set_ir_auto(_AUTO_T auto_f)
 {
     /* 检测合法性，和有变化 */
-    if (auto_f <= IS_PAUSE && fc_effect.auto_f != auto_f)
-    {
+    if (auto_f <= IS_PAUSE && fc_effect.auto_f != auto_f) {
 
         fc_effect.auto_f = auto_f;
         printf("\r set_ir_auto OK");
-    }
-    else
-    {
+    } else {
     }
 }
 
 void auto_Function_Switch(void)
 {
     fc_effect.auto_f = !fc_effect.auto_f;
-}
-/* 获取自动状态 */
-_AUTO_T get_ir_auto(void)
-{
-    return fc_effect.auto_f;
-}
-
-// 返回遥控器当前操作的模式
-u8 get_ir_mode(void)
-{
-    return ir_mode[ir_mode_cnt];
-}
-// 每次调用，循环递增模式，到IR_MODE_QTY从0开始
-void ir_mode_plus(void)
-{
-    ir_mode_cnt++;
-    ir_mode_cnt %= IR_MODE_QTY;
-}
-
-// 每次调用，循环递减模式，到0从IR_MODE_QTY开始
-void ir_mode_sub(void)
-{
-    if (ir_mode_cnt > 0)
-    {
-        ir_mode_cnt--;
-    }
-    else
-    {
-        ir_mode_cnt = IR_MODE_QTY;
-    }
-}
-
-/* 设置定时关机，按OFF取消 */
-void set_ir_timer(AUTO_TIME_T timer)
-{
-    /* 检测合法性，和有变化 */
-    if (timer <= IR_TIMER_120MIN && ir_timer_state != timer)
-    {
-        ir_timer_state = timer;
-        ir_time_cnt = timer / IR_TIMER_UNIT;
-    }
-}
-
-AUTO_TIME_T get_ir_timer(void)
-{
-    return ir_timer_state;
 }
 
 static void ir_auto_change_mode(void)
@@ -1014,25 +854,19 @@ static void ir_auto_change_mode(void)
     extern u8 ws2811fx_set_cycle;
 
     // 循环模式
-    if (fc_effect.auto_f == IS_AUTO)
-    {
+    if (fc_effect.auto_f == IS_AUTO) {
 
-        if (ir_auto_change_tcnt != 0)
-        {
+        if (ir_auto_change_tcnt != 0) {
 
             ir_auto_change_tcnt -= 10;
         }
 
-        if (ws2811fx_set_cycle == 1)
-        {
+        if (ws2811fx_set_cycle == 1) {
             ws2811fx_set_cycle = 0;
             ir_auto_change_tcnt = IR_CHANGE_MODE_T;
-            if (auto_mode[2] < 0x15)
-            {
+            if (auto_mode[2] < 0x15) {
                 auto_mode[2] += 1;
-            }
-            else
-            {
+            } else {
                 auto_mode[2] = 7;
             }
             printf("aotu change");
@@ -1057,8 +891,8 @@ void full_color_init(void)
 
     extern void count_down_run(void);
     extern void time_clock_handler(void);
-    sys_s_hi_timer_add(NULL, count_down_run, 10);     // 注册按键扫描定时器
-    sys_s_hi_timer_add(NULL, ir_timer_handler, 10);   // 注册按键扫描定时器
-    sys_s_hi_timer_add(NULL, time_clock_handler, 10); // 注册按键扫描定时器
-    sys_s_hi_timer_add(NULL, meteor_period_sub, 10);  // 注册按键扫描定时器
+    sys_s_hi_timer_add(NULL, count_down_run, 10);     // 倒计时计时，10ms
+    sys_s_hi_timer_add(NULL, ir_timer_handler, 10);   // 自动模式切换计时，10ms
+    sys_s_hi_timer_add(NULL, time_clock_handler, 10); // 时钟计时，10ms
+    sys_s_hi_timer_add(NULL, meteor_period_sub, 10);  // 流星周期计时，10ms
 }

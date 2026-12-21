@@ -448,7 +448,6 @@ c_SRC_FILES := \
 	../../../../apps/user_app/led_strip/led_strip_drive.c \
 	../../../../apps/user_app/led_strip/led_strip_sys.c \
 	../../../../apps/user_app/led_strip/led_strip_voice.c \
-	../../../../apps/user_app/led_strip/paint_tool.c \
 	../../../../apps/user_app/one_wire/one_wire.c \
 	../../../../apps/user_app/protocol/dp_data_tran.c \
 	../../../../apps/user_app/rf24g_key/rf24g_app.c \

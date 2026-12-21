@@ -5,7 +5,9 @@
 #include "led_strand_effect.h"
 
 u16 send_base_ins = 0;
-const u8 motor_period[6] = {8, 13, 18, 21, 26, 35}; // 转速  app指令，需要将8 13 18 21 26 转换成相应的16进制
+const u8 motor_period[6] = {
+    8,  13, 18,
+    21, 26, 35}; // 转速  app指令，需要将8 13 18 21 26 转换成相应的16进制
 
 // 定义与驱动电机ic通信的引脚
 #define MOTOR_DATA_IO_PORT IO_PORTA_00
@@ -14,8 +16,8 @@ const u8 motor_period[6] = {8, 13, 18, 21, 26, 35}; // 转速  app指令，需�
 // #define INS_LEN (16 - 1) // 指令长度
 // #define INS_LEN (16) // 指令长度
 #define W_0_5MS 4 // 脉宽0.5ms
-#define W_1MS 8
-#define W_2MS 16
+#define W_1MS   8
+#define W_2MS   16
 static volatile u8 send_cnt = 0;
 static volatile u8 step = 0;       // 控制发送阶段的状态机
 static volatile u8 _125ms_cnt = 0; // 125us
@@ -47,10 +49,8 @@ void pack_base(void)
     send_base_ins = 0;
     send_base_ins |= fc_effect.base_ins.mode;
 
-    for (p = 0; p < 6; p++)
-    {
-        if (motor_period[p] == fc_effect.base_ins.period)
-        {
+    for (p = 0; p < 6; p++) {
+        if (motor_period[p] == fc_effect.base_ins.period) {
             break;
         }
     }
@@ -67,11 +67,6 @@ u8 is_one_wire_send_end(void)
     return send_en;
 }
 
-void one_wire_send_enable(void)
-{
-    send_en = 1;
-}
-
 /**
  * @brief 构造单线通讯协议，16bit  构造波形
  *          从dat的最低位开始发送
@@ -79,19 +74,18 @@ void one_wire_send_enable(void)
  * @param dat
  */
 // void __attribute__((weak)) make_one_wire(volatile u16 dat )
-static volatile u8 flag_is_just_begin = 1; // 标志位，是否刚开始进入发送；0--否，1--是
+static volatile u8 flag_is_just_begin =
+    1; // 标志位，是否刚开始进入发送；0--否，1--是
 void __attribute__((weak)) make_one_wire(void)
 {
     static volatile u16 dat = 0;
 
-    if (send_en == 0)
-    {
+    if (send_en == 0) {
         flag_is_just_begin = 1;
         return;
     }
 
-    if (flag_is_just_begin)
-    {
+    if (flag_is_just_begin) {
         flag_is_just_begin = 0;
         count_ = 0;
         h_l = 0;
@@ -104,8 +98,7 @@ void __attribute__((weak)) make_one_wire(void)
 
     // printf("dat == 0x %x\n", (u16)dat); // 这里打印看不出问题
 
-    switch (step)
-    {
+    switch (step) {
     case 0: // 起始位
         /***********************************************************/
         // 解决了app发送指令的，波形不正确的问题，但是问题愿意未清晰
@@ -115,8 +108,7 @@ void __attribute__((weak)) make_one_wire(void)
             return;
         }
         /**********************************************************/
-        if (h_l == 0)
-        {
+        if (h_l == 0) {
             gpio_direction_output(MOTOR_DATA_IO_PORT, 0);
             _125ms_cnt++;
 
@@ -128,14 +120,11 @@ void __attribute__((weak)) make_one_wire(void)
                 h_l = 1;
                 _125ms_cnt = 0;
             }
-        }
-        else
-        {
+        } else {
             // gpio_direction_output(MOTOR_DATA_IO_PORT, 1);
             _125ms_cnt++;
 
-            if (_125ms_cnt == W_1MS)
-            {
+            if (_125ms_cnt == W_1MS) {
                 gpio_direction_output(MOTOR_DATA_IO_PORT, 0);
                 h_l = 0;
                 step = 1;
@@ -145,54 +134,44 @@ void __attribute__((weak)) make_one_wire(void)
         break;
 
     case 1: // 发送中
-        if (h_l == 0)
-        {
+        if (h_l == 0) {
             // gpio_direction_output(MOTOR_DATA_IO_PORT, 0);
             _125ms_cnt++;
 
-            if (_125ms_cnt == W_0_5MS)
-            {
+            if (_125ms_cnt == W_0_5MS) {
 
                 gpio_direction_output(MOTOR_DATA_IO_PORT, 1);
                 h_l = 1;
                 _125ms_cnt = 0;
             }
-        }
-        else
-        {
+        } else {
             if ((dat >> send_cnt) & 0x01) // 1
             {
                 // gpio_direction_output(MOTOR_DATA_IO_PORT, 1);
                 _125ms_cnt++;
 
-                if (_125ms_cnt == W_1MS)
-                {
+                if (_125ms_cnt == W_1MS) {
                     gpio_direction_output(MOTOR_DATA_IO_PORT, 0);
 
                     h_l = 0;
                     _125ms_cnt = 0;
                     // 完成1bit发送
                     send_cnt++;
-                    if (send_cnt == INS_LEN)
-                    {
+                    if (send_cnt == INS_LEN) {
                         send_cnt = 0;
                         step = 2;
                     }
                 }
-            }
-            else
-            {
+            } else {
                 // gpio_direction_output(MOTOR_DATA_IO_PORT, 1);
                 _125ms_cnt++;
-                if (_125ms_cnt == W_0_5MS)
-                {
+                if (_125ms_cnt == W_0_5MS) {
                     gpio_direction_output(MOTOR_DATA_IO_PORT, 0);
                     h_l = 0;
                     _125ms_cnt = 0;
                     // 完成1bit发送
                     send_cnt++;
-                    if (send_cnt == INS_LEN)
-                    {
+                    if (send_cnt == INS_LEN) {
                         send_cnt = 0;
                         step = 2;
                     }
@@ -203,19 +182,18 @@ void __attribute__((weak)) make_one_wire(void)
         break;
 
     case 2: // 发送结束
-        if (h_l == 0)
-        {
+        if (h_l == 0) {
             gpio_direction_output(MOTOR_DATA_IO_PORT, 0);
             _125ms_cnt++;
-            if (_125ms_cnt == W_2MS)
-            {
+            if (_125ms_cnt == W_2MS) {
                 gpio_direction_output(MOTOR_DATA_IO_PORT, 1);
 
                 _125ms_cnt = 0;
                 step = 0;
                 send_cnt = 0;
-                send_en = 0;            // 等待下一次触发
-                flag_is_just_begin = 1; // 发送完成，清除该标志位，等待下一次发送
+                send_en = 0; // 等待下一次触发
+                flag_is_just_begin =
+                    1; // 发送完成，清除该标志位，等待下一次发送
 
                 // printf("send end\n");
             }
@@ -248,8 +226,7 @@ void one_wire_send(void)
 
         可能是中断导致数组访问冲突，还未准备完数据就已经有中断
     */
-    if (!is_one_wire_send_end())
-    {
+    if (!is_one_wire_send_end()) {
         return;
     }
 
@@ -298,38 +275,7 @@ void one_wire_set_period(u8 p)
     // printf("base_ins.period = %d", fc_effect.base_ins.period);
 }
 
-/**
- * @brief 设置电机正反转
- *
- */
-void one_wire_set_dir(void)
-{
-    printf("base_ins.dir = %d", fc_effect.base_ins.dir);
-    fc_effect.base_ins.dir = !fc_effect.base_ins.dir;
-}
-/**
- * @brief Get the stepmotor mode object
- * 获取电机当前模式
- *
- * @return u8
- */
-u8 get_stepmotor_mode(void)
-{
-    printf(" base_ins.mode = %d", fc_effect.base_ins.mode);
-    return fc_effect.base_ins.mode;
-}
-
 /*************************************音乐律动模式**************************************/
-
-/**
- * @brief 效果：反转
- *
- */
-void stepmotor_direction(void)
-{
-    // one_wire_set_dir();
-    fc_effect.base_ins.dir = 1;
-}
 
 /**
  * @brief 效果：调到最慢速度
@@ -352,40 +298,13 @@ void stepmotor_music_maxSpeed(void)
     fc_effect.base_ins.period = 8;
 }
 
-void set_stepmotor_music_mode(void)
-{
-
-    switch (fc_effect.base_ins.music_mode)
-    {
-    case 0:
-
-        stepmotor_direction();
-        // enable_one_wire(); // 使用发送数据
-        os_taskq_post("msg_task", 1, MSG_SEQUENCER_ONE_WIRE_SEND_INFO);
-        break;
-    case 1:
-
-        stepmotor_music_minSpeed();
-        // enable_one_wire(); // 使用发送数据
-        os_taskq_post("msg_task", 1, MSG_SEQUENCER_ONE_WIRE_SEND_INFO);
-        break;
-    case 2:
-
-        stepmotor_music_maxSpeed();
-        // enable_one_wire(); // 使用发送数据
-        os_taskq_post("msg_task", 1, MSG_SEQUENCER_ONE_WIRE_SEND_INFO);
-        break;
-    }
-}
-
 /**
  * @brief 设置是最慢
  *
  */
 void set_stepmotor_slow(void)
 {
-    if (fc_effect.base_ins.period != 26)
-    {
+    if (fc_effect.base_ins.period != 26) {
         stepmotor_music_minSpeed();
         // enable_one_wire(); // 使用发送数据
         os_taskq_post("msg_task", 1, MSG_SEQUENCER_ONE_WIRE_SEND_INFO);
@@ -398,8 +317,7 @@ void set_stepmotor_slow(void)
  */
 void set_stepmotor_fast(void)
 {
-    if (fc_effect.base_ins.period != 8)
-    {
+    if (fc_effect.base_ins.period != 8) {
         stepmotor_music_maxSpeed();
         // enable_one_wire(); // 使用发送数据
         os_taskq_post("msg_task", 1, MSG_SEQUENCER_ONE_WIRE_SEND_INFO);
@@ -416,22 +334,18 @@ u8 stepmotor_sound_cnt = 0;
 void effect_stepmotor(void)
 {
 
-    if (fc_effect.base_ins.mode == 0x05)
-    {
+    if (fc_effect.base_ins.mode == 0x05) {
 
-        if (get_sound_result())
-        {
+        if (get_sound_result()) {
             set_stepmotor_fast();
             printf("1111\n");
             stepmotor_sound_cnt = 0;
         }
 
-        if (stepmotor_sound_cnt < 100)
-        {
+        if (stepmotor_sound_cnt < 100) {
             stepmotor_sound_cnt++;
         }
-        if (stepmotor_sound_cnt >= 100)
-        {
+        if (stepmotor_sound_cnt >= 100) {
             printf("2222\n");
             set_stepmotor_slow();
         }
@@ -452,27 +366,22 @@ void clean_stepmorot_flag(void)
 void stepmotor(void)
 {
 
-    if (set_time == 1)
-    {
+    if (set_time == 1) {
 
         set_time = 0;
         temp = fc_effect.base_ins.period;
         if (fc_effect.on_off_flag == DEVICE_OFF)
             temp = 0;
     }
-    if (counting_flag == 1)
-    {
+    if (counting_flag == 1) {
 
-        if (stop_cnt == temp * 100)
-        {
+        if (stop_cnt == temp * 100) {
 
             one_wire_set_mode(6);
             // enable_one_wire();
             os_taskq_post("msg_task", 1, MSG_SEQUENCER_ONE_WIRE_SEND_INFO);
             clean_stepmorot_flag();
-        }
-        else
-        {
+        } else {
             stop_cnt++;
         }
     }

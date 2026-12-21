@@ -3,6 +3,4 @@
 
 #include "typedef.h"
 
-
-
-#endif 
+#endif

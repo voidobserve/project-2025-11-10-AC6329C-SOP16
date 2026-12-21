@@ -28,10 +28,10 @@
 #define LOG_CLI_ENABLE
 #include "debug.h"
 
-#include "../../apps/user_app/one_wire/one_wire.h"
-#include "../../apps/user_app/led_strip/led_strand_effect.h" 
+#include "one_wire.h"
+#include "led_strand_effect.h" 
 
-OS_SEM LED_TASK_SEM;
+// OS_SEM LED_TASK_SEM;
 
 /*任务列表   */
 const struct task_info task_info_table[] = {
@@ -429,7 +429,6 @@ void main_while(void)
         effect_stepmotor();  // 声控，电机的音乐效果
         stepmotor();         // 无霍尔时，电机停止指令计时
         // power_motor_Init();  // 电机
-        meteor_period_sub(); // 流星周期控制
         sound_handle();
         run_tick_per_10ms();
         WS2812FX_service();
@@ -447,7 +446,7 @@ void my_main(void)
     led_state_init();
     mcu_com_init(); // 电机一线通信
 
-    os_sem_create(&LED_TASK_SEM, 0);
+    // os_sem_create(&LED_TASK_SEM, 0);
 
     task_create(user_msg_handle_task, NULL, "msg_task");
 
