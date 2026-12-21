@@ -1,0 +1,93 @@
+# ============================================================
+# AC6329C-SOP16 固件工程（bd19 / q32s） .gitignore
+#
+# 入库原则：只保留源码、工程文件、以及重新生成固件所必需的 SDK 输入/工具/静态库。
+# 编译中间产物、烧录/升级包、Code::Blocks 本机状态、.agents/ 一律不入库。
+# 注意：.gitignore 不支持行尾注释，说明文字必须单独成行；! 例外要写在忽略规则之后。
+# ============================================================
+
+# ---------- 本地 AI 配置 / 编辑器私有目录 ----------
+.agents/
+.obsidian/
+
+# ---------- Code::Blocks 自动生成的本机状态 ----------
+# *.depend = 头文件依赖缓存；*.layout = 窗口布局（换台电脑/拖动窗口就会变）
+*.depend
+*.layout
+
+# ---------- 构建输出目录（两种构建方式各用各的缓存） ----------
+# Code::Blocks: object_output = obj/Release/
+/apps/spp_and_le/board/bd19/obj/
+# Makefile: BUILD_DIR = objs/
+/apps/spp_and_le/board/bd19/objs/
+
+# ---------- 编译器通用中间文件 ----------
+*.o
+*.obj
+*.d
+*.bc
+
+# ---------- 链接产物（cpu/bd19/tools/） ----------
+# sdk.elf 及链接/LTO 派生文件：sdk.elf.*（.o / .bc / .objs.txt / .resolution.txt）
+/cpu/bd19/tools/sdk.elf
+/cpu/bd19/tools/sdk.elf.*
+/cpu/bd19/tools/sdk.map
+/cpu/bd19/tools/sdk.lst
+/cpu/bd19/tools/symbol_tbl.txt
+# 后处理 objcopy 拆出的分段与拼接包（download.bat 正常会删除，异常中断时残留）
+/cpu/bd19/tools/app.bin
+/cpu/bd19/tools/data_code.bin
+/cpu/bd19/tools/text.bin
+/cpu/bd19/tools/data.bin
+/cpu/bd19/tools/aec.bin
+/cpu/bd19/tools/aac.bin
+/cpu/bd19/tools/aptx.bin
+/cpu/bd19/tools/common.bin
+/cpu/bd19/tools/bank.bin
+/cpu/bd19/tools/bank[0-9]*.bin
+
+# ---------- pre_build（Code::Blocks 的 before 命令 / make pre_build）生成 ----------
+# 输入分别是 cpu/bd19/sdk_used_list.c、sdk_ld.c、tools/download.c、tools/isd_config_rule.c
+/cpu/bd19/sdk_used_list.used
+/cpu/bd19/sdk_used_list.used-*
+/cpu/bd19/sdk.ld
+/cpu/bd19/tools/download.bat
+/cpu/bd19/tools/isd_config.ini
+
+# ---------- 烧录 / 升级包（cpu/bd19/tools/download/data_trans/） ----------
+# 只忽略“生成物”。
+# 注意：data_trans/download.bat 是人工维护的烧录脚本（里面选了要用的 key），
+#       *.key 是烧录密钥；bd19loader.bin / p11_code.bin / cfg_tool.bin / script.ver /
+#       tone.cfg 是 SDK 输入副本（download.bat 每次从 cpu/bd19/tools/ 拷贝）。
+#       这些都要继续入库，所以不能用 *.bin / *.fw / *.bat 一刀切。
+/cpu/bd19/tools/download/data_trans/app.bin
+/cpu/bd19/tools/download/data_trans/jl_isd.bin
+/cpu/bd19/tools/download/data_trans/jl_isd.fw
+/cpu/bd19/tools/download/data_trans/jl_isd.ufw
+/cpu/bd19/tools/download/data_trans/update.ufw
+/cpu/bd19/tools/download/data_trans/update_*.ufw
+# isd_download 解包产生的临时文件（脚本结束会删，异常中断时残留）
+/cpu/bd19/tools/download/data_trans/*.mp3
+/cpu/bd19/tools/download/data_trans/*.PIX
+/cpu/bd19/tools/download/data_trans/*.TAB
+/cpu/bd19/tools/download/data_trans/*.res
+/cpu/bd19/tools/download/data_trans/*.sty
+/cpu/bd19/tools/download/data_trans/null
+
+# ---------- 系统 / 编辑器临时文件 ----------
+Thumbs.db
+desktop.ini
+.DS_Store
+*~
+*.swp
+*.swo
+*.tmp
+
+# ============================================================
+# 明确不忽略（保留跟踪，勿加宽泛的 *.bin / *.a / *.exe / *.bat 规则）：
+#   - *.cbp 工程文件、*.key 烧录密钥、download.c / isd_config_rule.c 等模板源码
+#   - cpu/bd19/tools/ 下 SDK 基线输入：bd19loader.bin、p11_code.bin、cfg_tool.bin、
+#     script.ver、tone.cfg、uboot*.boot*、ota*.bin、ex_mcu*.bin、rom.lst
+#   - cpu/bd19/liba/*.a、tools/utils/*.exe、cpu/bd19/tools/*.exe 等构建工具/静态库
+#   - 根目录快捷方式 *.lnk 和 .vscode/ 下 SDK 附带配置
+# ============================================================

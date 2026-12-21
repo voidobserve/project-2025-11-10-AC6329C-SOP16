@@ -65,12 +65,15 @@ struct RF24G_PARA{
 #define RF24_SEVEN_COLOR_GRADUAL     0x16	
 #define RF24_SEVEN_COLOR_BREATHE     0x10	
 #define RF24_SEVEN_COLOR_JUMP        0x0A	
+
 #define RF24_STEMPMOTOR_SPEED        0x17	
 #define RF24_SOUND_ONE               0x11  //七彩？流星？声控
 #define RF24_SOUND_TWO               0x0B	 //七彩？流星？声控
+
 #define RF24_ONE_TOW_METEOR          0x18	
 #define RF24_METEOR_SOUND_ONE_TWO    0x12
 #define RF24_DIRECTION               0x0C
+
 #define RF24_METEOR_SPEED            0x13
 #define RF24_METEOR_FREQUENCY        0x0D	
 #define RF24_METEOR_TAIL             0x07	

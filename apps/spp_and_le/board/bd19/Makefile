@@ -146,6 +146,9 @@ DEFINES := \
 DEFINES += $(EXT_CFLAGS) # 额外的一些定义
 
 # 头文件搜索路径
+# 注意：末尾的用户区（apps/user_app）与 examples/multi_conn 路径、
+# 以及 c_SRC_FILES 里的用户区 .c，必须与 AC632N_spp_and_le.cbp 保持一致；
+# 新增/删除用户区源文件时两处都要同步，否则 AI 的 make 构建会漏文件。
 INCLUDES := \
 	-I../../../../include_lib \
 	-I../../../../include_lib/driver \
@@ -208,6 +211,14 @@ INCLUDES := \
 	-I../../../../apps/common/device/usb \
 	-I../../../../apps/common/device/usb/device \
 	-I../../../../apps/common/device/usb/host \
+	-I../../../../apps/spp_and_le/examples/multi_conn \
+	-I../../../../apps/user_app/hardware \
+	-I../../../../apps/user_app/led_strip \
+	-I../../../../apps/user_app/one_wire \
+	-I../../../../apps/user_app/protocol \
+	-I../../../../apps/user_app/rf24g_key \
+	-I../../../../apps/user_app/ws2812-fx-lib/Adafruit_NeoPixel_C \
+	-I../../../../apps/user_app/ws2812-fx-lib/WS2812FX_C \
 	-I$(SYS_INC_DIR) \
 
 
@@ -432,6 +443,20 @@ c_SRC_FILES := \
 	../../../../cpu/bd19/spi_test.c \
 	../../../../cpu/bd19/tone_player.c \
 	../../../../cpu/bd19/uart_dev.c \
+	../../../../apps/user_app/hardware/hardware.c \
+	../../../../apps/user_app/led_strip/led_strand_effect.c \
+	../../../../apps/user_app/led_strip/led_strip_drive.c \
+	../../../../apps/user_app/led_strip/led_strip_sys.c \
+	../../../../apps/user_app/led_strip/led_strip_voice.c \
+	../../../../apps/user_app/led_strip/paint_tool.c \
+	../../../../apps/user_app/one_wire/one_wire.c \
+	../../../../apps/user_app/protocol/dp_data_tran.c \
+	../../../../apps/user_app/rf24g_key/rf24g_app.c \
+	../../../../apps/user_app/save_flash/save_flash.c \
+	../../../../apps/user_app/ws2812-fx-lib/Adafruit_NeoPixel_C/neo_pixel.c \
+	../../../../apps/user_app/ws2812-fx-lib/WS2812FX_C/ws2812fx2.c \
+	../../../../apps/user_app/ws2812-fx-lib/WS2812FX_C/ws2812fx_effect.c \
+	../../../../apps/user_app/ws2812-fx-lib/WS2812FX_C/ws2812fx_tool.c \
 
 
 # 需要编译的 .S 文件
