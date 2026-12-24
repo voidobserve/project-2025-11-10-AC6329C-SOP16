@@ -99,8 +99,75 @@ ws218运行
 配合定时
 */
 extern u8 ws2811fx_set_cycle;
+
+// 一次最多补齐的动画步数，防止长时间阻塞后集中补帧占用过久
+#define WS2812FX_CATCHUP_MAX 20
+
 void WS2812FX_service()
 {
+#if 0
+    if (_running || _triggered) {
+
+        unsigned long now = 0;
+
+        now = millis(); // Be aware, millis() rolls over every 49 days
+
+        uint8_t doShow = false;
+        for (uint8_t i = 0; i < _active_segments_len; i++) {
+            if (_active_segments[i] != INACTIVE_SEGMENT) {
+                _seg = &_segments[_active_segments[i]];
+                _seg_len = (uint16_t)(_seg->stop - _seg->start + 1);
+                _seg_rt = &_segment_runtimes[i];
+                CLR_FRAME_CYCLE;
+
+                uint16_t delay = 0;
+                uint8_t catchup = 0;
+                uint8_t first = (_seg_rt->counter_mode_call == 0);
+
+                if (_triggered) {
+                    SET_FRAME;
+                    doShow = true;
+
+                    delay = _seg->mode();
+                    _seg_rt->next_time = now + max(delay, SPEED_MIN);
+                    _seg_rt->counter_mode_call++;
+                } else if (first || (int32_t)(now - _seg_rt->next_time) >= 0) {
+                    SET_FRAME;
+                    doShow = true;
+
+                    if (first) {
+                        // 启动/换效果后的第一拍：只走一步并建立相位。
+                        // 不用 next_time==0 当哨兵：32 位 tick 回绕/高位启动时会被有符号差判负而冻结。
+                        delay = _seg->mode();
+                        _seg_rt->next_time = now + max(delay, SPEED_MIN);
+                        _seg_rt->counter_mode_call++;
+                    } else {
+                        // 按真实时间补齐被阻塞/长耗时吞掉的步数；下一拍按原相位累加
+                        while ((int32_t)(now - _seg_rt->next_time) >= 0) {
+                            delay = _seg->mode();
+                            _seg_rt->counter_mode_call++;
+                            _seg_rt->next_time += max(delay, SPEED_MIN);
+                            if (++catchup >= WS2812FX_CATCHUP_MAX) {
+                                if ((int32_t)(now - _seg_rt->next_time) >= 0) {
+                                    _seg_rt->next_time =
+                                        now + max(delay, SPEED_MIN);
+                                }
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (doShow) {
+            //  delay(1); // for ESP32 (see https://forums.adafruit.com/viewtopic.php?f=47&t=117327)
+
+            WS2812FX_show();
+        }
+        _triggered = false;
+    }
+#endif
+
     if (_running || _triggered) {
 
         unsigned long now = 0;
@@ -209,6 +276,13 @@ void WS2812FX_stop()
 
 void WS2812FX_play(void)
 {
+    // 暂停期间 service 不跑，恢复时刷新相位，避免把暂停时长当成丢帧一次补 20 步
+    if (!_running) {
+        unsigned long now = millis();
+        for (uint8_t i = 0; i < _active_segments_len; i++) {
+            _segment_runtimes[i].next_time = now + SPEED_MIN;
+        }
+    }
     _running = true;
 }
 
@@ -623,7 +697,7 @@ void WS2812FX_setSegment_colorOptions(uint8_t n, uint16_t start, uint16_t stop,
                                       mode_ptr mode, uint32_t color,
                                       uint16_t speed, uint8_t options)
 {
-    uint32_t colors[] = {color, 0, 0};
+    uint32_t colors[MAX_NUM_COLORS] = {color, 0};
     WS2812FX_setSegment_colorsOptions(n, start, stop, mode, colors, speed,
                                       options);
 }

@@ -316,7 +316,7 @@ static void board_devices_init(void)
     pwm_led_init(&pwm_led_data);
 #endif
 
-#if (TCFG_IOKEY_ENABLE || TCFG_ADKEY_ENABLE || TCFG_IRKEY_ENABLE || TCFG_TOUCH_KEY_ENABLE)
+#if (TCFG_IOKEY_ENABLE || TCFG_ADKEY_ENABLE || TCFG_IRKEY_ENABLE || TCFG_TOUCH_KEY_ENABLE || TCFG_RF24GKEY_ENABLE)
 	key_driver_init();
 #endif
 
@@ -752,7 +752,7 @@ void board_power_init(void)
 
     power_init(&power_param);
 
-    gpio_longpress_pin0_reset_config(IO_PORTA_09, 0, 0);
+    // PB1/PA9 当前封装未引出：ADKEY(PB1) 已关闭，PA9 长按复位也不再配置（time=0 本就是关闭）
     gpio_shortpress_reset_config(0);//1--enable 0--disable
     //< close short key reset
     /* power_mclr(0); */

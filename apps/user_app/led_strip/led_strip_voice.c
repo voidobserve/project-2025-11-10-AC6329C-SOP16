@@ -61,7 +61,7 @@ void sound_handle(void)
 
         if (music_voic.valid) {
 
-            if (music_voic.c_v > music_voic.v) {
+            if (music_voic.v > 0 && music_voic.c_v > music_voic.v) {
                 if ((music_voic.c_v - music_voic.v) * 100 / music_voic.v >
                     fc_effect.music.s) //很灵敏
                 {

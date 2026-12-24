@@ -217,6 +217,7 @@ INCLUDES := \
 	-I../../../../apps/user_app/one_wire \
 	-I../../../../apps/user_app/protocol \
 	-I../../../../apps/user_app/rf24g_key \
+	-I../../../../apps/user_app/user_ble_notify \
 	-I../../../../apps/user_app/ws2812-fx-lib/Adafruit_NeoPixel_C \
 	-I../../../../apps/user_app/ws2812-fx-lib/WS2812FX_C \
 	-I$(SYS_INC_DIR) \
@@ -452,6 +453,7 @@ c_SRC_FILES := \
 	../../../../apps/user_app/protocol/dp_data_tran.c \
 	../../../../apps/user_app/rf24g_key/rf24g_app.c \
 	../../../../apps/user_app/save_flash/save_flash.c \
+	../../../../apps/user_app/user_ble_notify/user_ble_notify.c \
 	../../../../apps/user_app/ws2812-fx-lib/Adafruit_NeoPixel_C/neo_pixel.c \
 	../../../../apps/user_app/ws2812-fx-lib/WS2812FX_C/ws2812fx2.c \
 	../../../../apps/user_app/ws2812-fx-lib/WS2812FX_C/ws2812fx_effect.c \

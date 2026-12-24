@@ -33,6 +33,8 @@
 #include "ble_multi.h"
 #include "ble_multi_profile.h"
 
+extern void app_protocol_rx_from_ble(const uint8_t *buf, uint16_t len);
+
 #if CONFIG_APP_MULTI && CONFIG_BT_GATT_SERVER_NUM
 
 #if LE_DEBUG_PRINT_EN
@@ -75,7 +77,7 @@ static adv_cfg_t multi_server_adv_config;
 static u8 pair_bond_enalbe;
 
 
-hci_con_handle_t ZD_HCI_handle;
+volatile hci_con_handle_t ZD_HCI_handle;
 
 //配对信息表
 #define PER_PAIR_BOND_ENABLE    CONFIG_BT_SM_SUPPORT_ENABLE
@@ -203,6 +205,10 @@ static int multi_event_packet_handler(int event, u8 *packet, u16 size, u8 *ext_p
 
     case GATT_COMM_EVENT_DISCONNECT_COMPLETE:
         log_info("disconnect_handle:%04x,reason= %02x\n", little_endian_read_16(packet, 0), packet[2]);
+        // 只清当前 APP 回包句柄；多连接时其它链路断开不影响 APP 回包
+        if (ZD_HCI_handle == little_endian_read_16(packet, 0)) {
+            ZD_HCI_handle = 0;
+        }
         if (packet[2] == 8) {
             if (pair_bond_info[0] == PER_PAIR_BOND_TAG) {
                 direct_adv_count = DIRECT_ADV_MAX_CNT;
@@ -398,8 +404,8 @@ static int multi_att_write_callback(hci_con_handle_t connection_handle, uint16_t
     case ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE:
         log_info("\n-fff1_rx(%d):", buffer_size);
         printf_buf(buffer, buffer_size);
-        extern void parse_led_strip_data(u8 *pBuf, u8 len);
-        parse_led_strip_data(buffer,buffer_size);
+        // 只拷贝投递，解析/存盘/回包全部移出 BLE 协议栈回调
+        app_protocol_rx_from_ble(buffer, buffer_size);
         break;
 
 
@@ -652,5 +658,4 @@ void multi_server_exit(void)
 }
 
 #endif
-
 

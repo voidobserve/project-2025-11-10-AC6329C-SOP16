@@ -3,6 +3,10 @@
 #define save_flash_h
 #include "led_strand_effect.h"
 #include "led_strip_drive.h"
+
+/* 存盘布局版本：0x55 为旧布局（含未用的 smear_adjust，整包超过 syscfg 单 id 255B 上限，
+ * 写入会失败）；0x56 为移除该未用字段后的布局。读到旧版本按首次上电处理。 */
+#define SAVE_FLASH_HEADER 0x56
 typedef enum
 {
     FRIST_BYTE,    //第一次上电标志

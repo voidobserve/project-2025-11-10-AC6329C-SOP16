@@ -2,7 +2,7 @@
 <CodeBlocks_project_file>
 	<FileVersion major="1" minor="6" />
 	<Project>
-		<Option title="RGBW户外光纤" />
+		<Option title="天奕-RGBW户外光纤" />
 		<Option compiler="q32s_lto_compiler" />
 		<Build>
 			<Target title="Release">
@@ -139,6 +139,7 @@
 					<Add directory="../../../user_app/one_wire" />
 					<Add directory="../../../user_app/protocol" />
 					<Add directory="../../../user_app/led_strip" />
+					<Add directory="../../../user_app/user_ble_notify" />
 				</Compiler>
 				<Linker>
 					<Add option="-flto" />
@@ -933,6 +934,10 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="../../../user_app/save_flash/save_flash.h" />
+		<Unit filename="../../../user_app/user_ble_notify/user_ble_notify.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../user_app/user_ble_notify/user_ble_notify.h" />
 		<Unit filename="../../../user_app/ws2812-fx-lib/Adafruit_NeoPixel_C/Adafruit_NeoPixel.H" />
 		<Unit filename="../../../user_app/ws2812-fx-lib/Adafruit_NeoPixel_C/adafruit_typedef.h" />
 		<Unit filename="../../../user_app/ws2812-fx-lib/Adafruit_NeoPixel_C/neo_pixel.c">

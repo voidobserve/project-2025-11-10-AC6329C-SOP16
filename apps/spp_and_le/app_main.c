@@ -29,9 +29,13 @@
 #include "debug.h"
 
 #include "one_wire.h"
-#include "led_strand_effect.h" 
+#include "led_strand_effect.h"
+#include "dp_data_tran.h"
+#include "rf24g_app.h"
+#include "user_ble_notify.h"
 
 // OS_SEM LED_TASK_SEM;
+static OS_SEM led_tick_sem; // 10ms 定时器 -> 灯效线程心跳信号量
 
 /*任务列表   */
 const struct task_info task_info_table[] = {
@@ -72,8 +76,9 @@ const struct task_info task_info_table[] = {
     {"hilink_task", 2, 0, 1024, 0}, // 定义线程 hilink任务调度
 #endif
 
-    {"led_task", 2, 0, 512, 512}, // 灯光
-    {"msg_task", 3, 0, 256, 256}, // 用户消息处理线程
+    {"led_task", 3, 0, 512, 128},     // 灯光/动画线程
+    {"msg_task", 3, 0, 256, 256},     // 用户消息处理线程（含 APP 协议解析/存盘）
+    {"usr_ble_task", 3, 0, 256, 128}, // BLE notify 发送线程（含协议栈发送日志栈余量）
     {0, 0},
 };
 
@@ -366,31 +371,17 @@ __initcall(user_timer_init);
 */
 void user_msg_handle_task(void)
 {
-    int msg[32] = {0};
+    int msg[4] = {0};
 
-    while (1)
-    {
-        int ret = os_taskq_pend("msg_task", msg, 1);
+    while (1) {
+        int ret = os_taskq_pend("msg_task", msg, 2);
         // printf("recv msg\n");
         // printf("ret %d\n", ret);
-        if (OS_TASKQ != ret) // 类型不对
-        {
+        if (OS_TASKQ != ret || msg[0] != Q_USER) {
             continue;
         }
 
-        if (msg[0] != Q_USER) // 不是用户消息
-        {
-            continue;
-        }
-
-        // 打印接收到的消息
-        // for (u8 i =0; i < ARRAY_SIZE(msg); i++)
-        // {
-        //     printf("msg [%u]: %d\n", (u16)i, msg[i]);
-        // }
-
-        switch (msg[1])
-        {
+        switch (msg[1]) {
         case MSG_SEQUENCER_ONE_WIRE_SEND_INFO: // 使能单线发送
         {
             // printf("recv one wire send info\n");
@@ -406,33 +397,64 @@ void user_msg_handle_task(void)
                 // printf("fc_effect.base_ins.mode %u\n", (u16)fc_effect.base_ins.mode);
                 // printf("__FUNC__ %s __LINE__ %u \n", __func__, __LINE__);
             }
-        }
-        break;
+        } break;
+
+        case MSG_APP_PROTOCOL_RX: // APP 下发的一帧（msg[2] 为静态槽指针）
+            app_protocol_rx_handle((void *)msg[2]);
+            break;
 
         default:
             break;
         }
-        // os_time_dly(1); // 前面已经有阻塞等待，可以不加这一句
     } // while (1)
+}
+
+/*
+ * 10ms 定时器回调：只推进动画时基并投递心跳信号量，重活全部在 led_task 线程。
+ * 这样 tick_ms 是真实 10ms 硬件定时器时基，不受主循环耗时/阻塞影响。
+ */
+static void app_tick_10ms(void)
+{
+    run_tick_per_10ms();
+    os_sem_post(&led_tick_sem);
+}
+
+static void ble_notify_task(void)
+{
+    user_ble_notify_obj.param_handle();
 }
 
 void main_while(void)
 {
+    unsigned long last_tick = 0;
+
     read_flash_device_status_init();
     full_color_init();
 
-    // printf("fc_effect.on_off_flag %u\n", fc_effect.on_off_flag);
+    /* 所有灯效资源初始化完成后再启动 10ms 节拍，避免回调早于段配置 */
+    sys_s_hi_timer_add(NULL, app_tick_10ms, 10);
+    // sys_s_hi_timer_add(NULL, WS2812FX_service, 10);
 
-    while (1)
-    {
+    while (1) {
+        /* 没有新节拍就阻塞，不再 os_time_dly(1) 空转 */
+        os_sem_pend(&led_tick_sem, 0);
+        /* 循环被长耗时拖住时定时器会积压多个信号量：同一拍只处理一次 */
+        unsigned long now_tick = HAL_GetTick();
+        if (now_tick == last_tick) {
+            continue;
+        }
+        last_tick = now_tick;
 
-        effect_stepmotor();  // 声控，电机的音乐效果
-        stepmotor();         // 无霍尔时，电机停止指令计时
+        /* 2.4G 按键、动画段配置都在 led_task 单线程执行，避免与 service 并发改段 */
+        RF24G_Key_Handle();
+        RF24G_Key_Long_Scan();
+        effect_stepmotor(); // 声控，电机的音乐效果
+        stepmotor();        // 无霍尔时，电机停止指令计时
+#if 0
         // power_motor_Init();  // 电机
+#endif
         sound_handle();
-        run_tick_per_10ms();
         WS2812FX_service();
-        os_time_dly(1);
     }
 }
 
@@ -442,13 +464,15 @@ void my_main(void)
     led_gpio_init();
     led_pwm_init();
     mic_gpio_init();
-    fan_gpio_init();
+    fan_gpio_init(); 
     led_state_init();
     mcu_com_init(); // 电机一线通信
 
-    // os_sem_create(&LED_TASK_SEM, 0);
+    os_sem_create(&led_tick_sem, 0);
+    user_ble_notify_init();
 
     task_create(user_msg_handle_task, NULL, "msg_task");
+    task_create(ble_notify_task, NULL, "usr_ble_task");
 
     /*
         这里要放到最后，防止调用 soft_turn_on_the_light() 给线程发送消息时，

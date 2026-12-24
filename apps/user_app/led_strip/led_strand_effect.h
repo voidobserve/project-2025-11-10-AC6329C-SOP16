@@ -147,9 +147,8 @@ typedef struct
     unsigned char
         mode_cycle; //1:模式完成一个循环。0：正在跑，和meteor_period搭配用
     u16 period_cnt; //ms,运行时的计数器
-    Now_state_e Now_state;       //当前运行模式
-    smear_adjust_t smear_adjust; //涂抹功能
-    dream_scene_t dream_scene;   //幻彩情景
+    Now_state_e Now_state;     //当前运行模式
+    dream_scene_t dream_scene; //幻彩情景
 
     music_t music; //音乐效果
 

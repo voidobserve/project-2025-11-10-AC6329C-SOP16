@@ -438,55 +438,60 @@ uint16_t fc_double_meteor(void)
 {
 
     if ((get_effect_p() == 1) &&
-        (fc_effect.mode_cycle == 1)) //计时中 && 完成一个循环
+        (fc_effect.mode_cycle == 1)) // 计时中 && 完成一个循环
     {
         return (_seg->speed);
     }
     u8 offset = _seg_len / 2 + 1;
     WS2812FX_fade_out();
 
-    if (IS_REVERSE) //反向
+    if (IS_REVERSE) // 反向
     {
+        // 反向时，填入的坐标会向下溢出，会影响主灯的数据，导致主灯闪烁，这里加入了补丁
+        int32_t idx = 0;
+
         if (_seg_rt->counter_mode_step < _seg_len / 2) {
-            WS2812FX_setPixelColor(_seg->stop - _seg_rt->counter_mode_step,
-                                   WHITE); //第一组 1-5
+            if (_seg_rt->counter_mode_step < _seg_len) {
+                WS2812FX_setPixelColor(_seg->stop - _seg_rt->counter_mode_step,
+                                       WHITE); // 第一组 1-5
+            }
         }
+
         if (_seg_rt->counter_mode_step >= _seg_len / 2 &&
             _seg_rt->counter_mode_step < _seg_len) {
-            WS2812FX_setPixelColor(_seg->stop - _seg_rt->counter_mode_step,
-                                   WHITE); //第二组
+            if (_seg_rt->counter_mode_step < _seg_len) {
+                WS2812FX_setPixelColor(_seg->stop - _seg_rt->counter_mode_step,
+                                       WHITE); // 第二组
+            }
         }
 
         if (_seg_rt->counter_mode_step > _seg_len / 2 &&
-            _seg_rt->counter_mode_step < (_seg_len + 9)) //第一组第二次
+            _seg_rt->counter_mode_step < (_seg_len + 9)) // 第一组第二次
         {
-            WS2812FX_setPixelColor(_seg->stop - _seg_rt->counter_mode_step +
-                                       (_seg_len / 2 + 1),
-                                   WHITE);
+            idx = _seg->stop - _seg_rt->counter_mode_step + (_seg_len / 2 + 1);
+            if (idx >= _seg->start && idx <= _seg->stop) {
+                WS2812FX_setPixelColor((uint16_t)idx, WHITE);
+            }
         }
 
         if (_seg_rt->counter_mode_step > 3 &&
             _seg_rt->counter_mode_step < (_seg_len + 4)) {
-            WS2812FX_setPixelColor(_seg->stop - _seg_rt->counter_mode_step +
-                                       (_seg_len / 2 - 1),
-                                   BLACK); //
+            idx = _seg->stop - _seg_rt->counter_mode_step + (_seg_len / 2 - 1);
+            if (idx >= _seg->start && idx <= _seg->stop) {
+                WS2812FX_setPixelColor((uint16_t)idx, BLACK);
+            }
         }
-
-    } else //正向
+    } else // 正向
     {
         if (_seg_rt->counter_mode_step < _seg_len) {
             WS2812FX_setPixelColor(_seg->start + _seg_rt->counter_mode_step,
-                                   WHITE); //第一段
+                                   WHITE); // 第一段
         }
-        // if(_seg_rt->counter_mode_step >= _seg_len / 2 )
-        // {
-        //   WS2812FX_setPixelColor(_seg->start + _seg_rt->counter_mode_step - (_seg_len / 2 -1 ), WHITE);  //第一段
-        // }
 
         if (_seg_rt->counter_mode_step >= _seg_len / 2) {
             WS2812FX_setPixelColor(_seg->start + _seg_rt->counter_mode_step -
                                        _seg_len / 2,
-                                   WHITE); //第二段
+                                   WHITE); // 第二段
         }
         if (_seg_rt->counter_mode_step > 3) {
             WS2812FX_setPixelColor(_seg->start + _seg_rt->counter_mode_step - 4,
@@ -502,7 +507,7 @@ uint16_t fc_double_meteor(void)
         fc_effect.mode_cycle == 1;
         // Adafruit_NeoPixel_fill(BLACK, _seg->start, _seg_len);   //全段填黑色，灭灯
     }
-    return (_seg->speed); //返回速度
+    return (_seg->speed); // 返回速度
 }
 
 /**
@@ -619,6 +624,11 @@ uint16_t meteor(void)
     int g = (_seg->colors[0] >> 8) & 0xff;
     int b = _seg->colors[0] & 0xff;
 
+    // 如果是第一次调用，清空显示，避免上一次的动画数据残留
+    if (0 == _seg_rt->counter_mode_call) {
+        Adafruit_NeoPixel_fill(BLACK, _seg->start, _seg_len);
+    }
+
     if (get_sound_result()) {
         trg = 1;
     }
@@ -703,6 +713,11 @@ uint16_t music_meteor3(void)
     int r = (_seg->colors[0] >> 16) & 0xff;
     int g = (_seg->colors[0] >> 8) & 0xff;
     int b = _seg->colors[0] & 0xff;
+
+    // 如果是第一次调用，清空显示，避免上一次的动画数据残留
+    if (0 == _seg_rt->counter_mode_call) {
+        Adafruit_NeoPixel_fill(BLACK, _seg->start, _seg_len);
+    }
 
     if (get_sound_result()) {
         if (i == MAX_RATE - 1) {
@@ -2463,6 +2478,8 @@ uint16_t WS2812FX_mode_strobe_rainbow(void)
  */
 uint16_t WS2812FX_mode_static(void)
 {
+    // printf("%s %d\n", __FUNCTION__, __LINE__);
+    // printf("call == %lu\n", (uint32_t)_seg_rt->counter_mode_call);
     Adafruit_NeoPixel_fill(_seg->colors[0], _seg->start, _seg_len);
     SET_CYCLE;
     ws2811fx_set_cycle = 1;

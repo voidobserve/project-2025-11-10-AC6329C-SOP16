@@ -30,7 +30,7 @@ const u8 fade_type[3] = {
  */
 void ls_set_colors(uint8_t n, color_t *c)
 {
-    uint32_t colors[MAX_NUM_COLORS];
+    uint32_t colors[MAX_NUM_COLORS] = {0};
     uint8_t i;
 
 #if LED_STRIP_RGBW
@@ -352,7 +352,7 @@ void strand_meteor(u8 index)
     WS2812FX_stop();
     WS2812FX_setSegment_colorOptions(
         1,                               //第0段
-        1, fc_effect.led_num,            //起始位置，结束位置
+        1, fc_effect.led_num - 1,        //起始位置，结束位置
         &WS2812FX_mode_comet_1,          //效果
         WHITE,                           //颜色，WS2812FX_setColors设置
         fc_effect.star_speed,            //速度
@@ -374,12 +374,12 @@ void double_meteor(void)
 
     WS2812FX_stop();
     WS2812FX_setSegment_colorOptions(
-        1,                    //第0段
-        1, fc_effect.led_num, //起始位置，结束位置
-        &fc_double_meteor,    //效果
-        WHITE,                //颜色，WS2812FX_setColors设置
-        fc_effect.star_speed, //速度
-        option);              //选项，这里像素点大小：3,反向/反向
+        1,                        //第0段
+        1, fc_effect.led_num - 1, //起始位置，结束位置
+        &fc_double_meteor,        //效果
+        WHITE,                    //颜色，WS2812FX_setColors设置
+        fc_effect.star_speed,     //速度
+        option);                  //选项，这里像素点大小：3,反向/反向
 
     WS2812FX_start();
 }
@@ -762,12 +762,12 @@ void ls_meteor_stat_effect(void)
         } else if (fc_effect.star_index == 8) {
             WS2812FX_stop();
             WS2812FX_setSegment_colorOptions(
-                1,                    //第0段
-                1, fc_effect.led_num, //起始位置，结束位置
-                &meteor_effect_H,     //效果
-                WHITE,                //颜色
-                fc_effect.star_speed, //速度
-                0);                   //选项，这里像素点大小：3 REVERSE决定方向
+                1,                        //第0段
+                1, fc_effect.led_num - 1, //起始位置，结束位置
+                &meteor_effect_H,         //效果
+                WHITE,                    //颜色
+                fc_effect.star_speed,     //速度
+                0); //选项，这里像素点大小：3 REVERSE决定方向
             WS2812FX_start();
         } else if (fc_effect.star_index == 9) //堆积
         {

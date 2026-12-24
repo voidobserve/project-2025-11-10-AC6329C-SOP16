@@ -46,7 +46,8 @@ static uint8_t wOffset; ///< Index of white (==rOffset if no white)
 // -------------------------   应用代码 -------------------------------------
 // -------------------------   应用代码 -------------------------------------
 // -------------------------   应用代码 -------------------------------------
-static unsigned long tick_ms;
+static volatile unsigned long
+    tick_ms; // 由 10ms 定时器回调 run_tick_per_10ms() 推进
 void ws281x_init()
 {
 }
@@ -67,7 +68,7 @@ void ws281x_show(unsigned char *pixels_pattern, unsigned short pattern_size)
 
 #if LED_STRIP_RGBW
 
-    // printf_buf(pixels_pattern,pattern_size);
+    // printf_buf(pixels_pattern,4);
     fc_rgbw_driver(*pixels_pattern, *(pixels_pattern + 1),
                    *(pixels_pattern + 2), *(pixels_pattern + 3));
 
@@ -108,6 +109,8 @@ void ws281x_show(unsigned char *pixels_pattern, unsigned short pattern_size)
             *(buf + wOffset + (i - 3)) = w;
         }
     }
+
+ 
     //幻彩灯驱动函数
     extern void ledc_send_rgbbuf_isr(u8 index, u8 * rgbbuf, u32 buf_len,
                                      u16 again_cnt);

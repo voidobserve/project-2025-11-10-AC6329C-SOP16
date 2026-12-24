@@ -482,12 +482,12 @@ void app_set_on_off_meteor(u8 tp_sw)
         extern void close_metemor(void);
         WS2812FX_stop();
         WS2812FX_setSegment_colorOptions(
-            1,                    // 第0段
-            1, fc_effect.led_num, // 起始位置，结束位置
-            &close_metemor,       // 效果
-            0,                    // 颜色
-            fc_effect.star_speed, // 速度
-            0);                   // 选项，这里像素点大小：3 REVERSE决定方向
+            1,                        // 第0段
+            1, fc_effect.led_num - 1, // 起始位置，结束位置
+            &close_metemor,           // 效果
+            0,                        // 颜色
+            fc_effect.star_speed,     // 速度
+            0);                       // 选项，这里像素点大小：3 REVERSE决定方向
         WS2812FX_start();
     }
 }

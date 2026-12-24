@@ -10,6 +10,7 @@
 #include "btstack/le/ble_api.h"
 #include "led_strip_drive.h"
 #include "one_wire.h"
+#include "user_ble_notify.h"
 dp_data_header_t dp_data_header; //涂鸦DP数据头
 dp_work_mode_t dp_work_mode;     //DPID_WORK_MODE工作模式
 dp_music_data_t dp_music_data;   //DPID_MUSIC_DATA音乐灯
@@ -194,7 +195,6 @@ unsigned short dp_extract_data_handle(unsigned char *buff)
 }
 
 u8 Ble_Addr[6]; //蓝牙地址
-extern hci_con_handle_t ZD_HCI_handle;
 
 extern ALARM_CLOCK alarm_clock[3];
 extern TIME_CLOCK time_clock;
@@ -207,12 +207,15 @@ extern TIME_CLOCK time_clock;
  */
 void zd_fb_2_app(u8 *p, u8 len)
 {
-    uint8_t fc_buffer[20]; //发送缓存
+    uint8_t fc_buffer[20]; // 发送缓存
+
+    if (len > sizeof(fc_buffer) - 6) {
+        return;
+    }
     memcpy(fc_buffer, Ble_Addr, 6);
     memcpy(fc_buffer + 6, p, len);
-    ble_comm_att_send_data(ZD_HCI_handle,
-                           ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE, fc_buffer,
-                           len + 6, ATT_OP_AUTO_READ_CCC);
+    // 只入队，由 usr_ble_task 线程统一发送，避免阻塞调用方
+    user_ble_notify_obj.param_put(fc_buffer, len + 6);
 }
 
 /*********************************************************
@@ -226,7 +229,7 @@ void zd_fb_2_app(u8 *p, u8 len)
  */
 void fb_led_on_off_state(void)
 {
-    uint8_t tp_buffer[6];
+    uint8_t tp_buffer[6] = {0};
     tp_buffer[0] = 0x01;
     tp_buffer[1] = 0x01;
     tp_buffer[2] = fc_effect.on_off_flag; //
@@ -239,7 +242,7 @@ void fb_led_on_off_state(void)
  */
 void fb_led_music_mode(void)
 {
-    uint8_t tp_buffer[6];
+    uint8_t tp_buffer[6] = {0};
     tp_buffer[0] = 0x06;
     tp_buffer[1] = 0x06;
     tp_buffer[2] = fc_effect.music.m; //
@@ -253,7 +256,7 @@ void fb_led_music_mode(void)
  */
 void fd_meteor_speed(void)
 {
-    uint8_t tp_buffer[6];
+    uint8_t tp_buffer[6] = {0};
     tp_buffer[0] = 0x2F;
     tp_buffer[1] = 0x01;
     tp_buffer[2] = fc_effect.app_star_speed;
@@ -267,7 +270,7 @@ void fd_meteor_speed(void)
  */
 void fd_meteor_cycle(void)
 {
-    uint8_t tp_buffer[6];
+    uint8_t tp_buffer[6] = {0};
     tp_buffer[0] = 0x2F;
     tp_buffer[1] = 0x03;
     tp_buffer[2] = fc_effect.meteor_period;
@@ -281,7 +284,7 @@ void fd_meteor_cycle(void)
  */
 void fd_meteor_on_off(void)
 {
-    uint8_t tp_buffer[6];
+    uint8_t tp_buffer[6] = {0};
     tp_buffer[0] = 0x2F;
     tp_buffer[1] = 0x02;
     tp_buffer[2] = fc_effect.star_on_off;
@@ -291,7 +294,7 @@ void fd_meteor_on_off(void)
 
 void fb_bright(void)
 {
-    uint8_t tp_buffer[6];
+    uint8_t tp_buffer[6] = {0};
     tp_buffer[0] = 0x04;
     tp_buffer[1] = 0x03;
     tp_buffer[2] = fc_effect.app_b;
@@ -302,7 +305,7 @@ void fb_bright(void)
 void fb_speed(void)
 {
 
-    uint8_t tp_buffer[6];
+    uint8_t tp_buffer[6] = {0};
     tp_buffer[0] = 0x04;
     tp_buffer[1] = 0x04;
     tp_buffer[2] = fc_effect.app_speed;
@@ -313,7 +316,7 @@ void fb_speed(void)
 void fb_sensitive(void)
 {
 
-    uint8_t tp_buffer[6];
+    uint8_t tp_buffer[6] = {0};
     tp_buffer[0] = 0x02;
     tp_buffer[1] = 0x05;
     tp_buffer[2] = fc_effect.music.s;
@@ -324,7 +327,7 @@ void fb_sensitive(void)
 void fb_rgb_value(void)
 {
 
-    uint8_t tp_buffer[6];
+    uint8_t tp_buffer[6] = {0};
     tp_buffer[0] = 0x04;
     tp_buffer[1] = 0x01;
     tp_buffer[2] = 0x1e;
@@ -337,7 +340,7 @@ void fb_rgb_value(void)
 
 void fb_RGBsequence(void)
 {
-    uint8_t tp_buffer[6];
+    uint8_t tp_buffer[6] = {0};
     tp_buffer[0] = 0x04;
     tp_buffer[1] = 0x05;
     tp_buffer[2] = fc_effect.sequence;
@@ -350,7 +353,7 @@ void fb_RGBsequence(void)
  */
 void fb_motor_speed(void)
 {
-    uint8_t tp_buffer[6];
+    uint8_t tp_buffer[6] = {0};
     tp_buffer[0] = 0x2F;
     tp_buffer[1] = 0x07;
     tp_buffer[2] = fc_effect.base_ins.period;
@@ -360,7 +363,7 @@ void fb_motor_speed(void)
 void fb_motor_mode(void)
 {
 
-    uint8_t tp_buffer[6];
+    uint8_t tp_buffer[6] = {0};
     tp_buffer[0] = 0x2F;
     tp_buffer[1] = 0x06;
     tp_buffer[2] = fc_effect.base_ins.mode;
@@ -381,55 +384,37 @@ void parse_zd_data(unsigned char *LedCommand)
         Send_buffer[7] = 0x01;
         Send_buffer[8] = 0x01;
         Send_buffer[9] = 0x02; //灯具类型：RGBW
-        ble_comm_att_send_data(ZD_HCI_handle,
-                               ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                               Send_buffer, 10, ATT_OP_AUTO_READ_CCC);
-        os_time_dly(1);
+        user_ble_notify_obj.param_put(Send_buffer, 10);
         //-------------------发送开关机状态---------------------------
         Send_buffer[6] = 0x01;
         Send_buffer[7] = 0x01;
         Send_buffer[8] = get_on_off_state(); // 目前状态
-        ble_comm_att_send_data(ZD_HCI_handle,
-                               ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                               Send_buffer, 9, ATT_OP_AUTO_READ_CCC);
-        os_time_dly(1);
+        user_ble_notify_obj.param_put(Send_buffer, 9);
 
         //-------------------发送亮度---------------------------
         Send_buffer[6] = 0x04;
         Send_buffer[7] = 0x03;
         Send_buffer[8] = fc_effect.app_b;
-        ble_comm_att_send_data(ZD_HCI_handle,
-                               ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                               Send_buffer, 9, ATT_OP_AUTO_READ_CCC);
-        os_time_dly(1);
+        user_ble_notify_obj.param_put(Send_buffer, 9);
 
         //-------------------发送速度---------------------------
         Send_buffer[6] = 0x04;
         Send_buffer[7] = 0x04;
         Send_buffer[8] = fc_effect.app_speed;
-        ble_comm_att_send_data(ZD_HCI_handle,
-                               ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                               Send_buffer, 9, ATT_OP_AUTO_READ_CCC);
-        os_time_dly(1);
+        user_ble_notify_obj.param_put(Send_buffer, 9);
 
         //-------------------发送灯带长度---------------------------
         Send_buffer[6] = 0x04;
         Send_buffer[7] = 0x08;
         Send_buffer[8] = fc_effect.led_num >> 8;
         Send_buffer[9] = fc_effect.led_num & 0xff;
-        ble_comm_att_send_data(ZD_HCI_handle,
-                               ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                               Send_buffer, 10, ATT_OP_AUTO_READ_CCC);
-        os_time_dly(1);
+        user_ble_notify_obj.param_put(Send_buffer, 10);
 
         //-------------------发送灵敏度---------------------------
         Send_buffer[6] = 0x2F;
         Send_buffer[7] = 0x05;
         Send_buffer[8] = fc_effect.music.s;
-        ble_comm_att_send_data(ZD_HCI_handle,
-                               ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                               Send_buffer, 9, ATT_OP_AUTO_READ_CCC);
-        os_time_dly(1);
+        user_ble_notify_obj.param_put(Send_buffer, 9);
 
         //-------------------发送静态RGB模式--------------------------
         Send_buffer[6] = 0x04;
@@ -438,10 +423,7 @@ void parse_zd_data(unsigned char *LedCommand)
         Send_buffer[9] = fc_effect.rgb.r;
         Send_buffer[10] = fc_effect.rgb.g;
         Send_buffer[11] = fc_effect.rgb.b;
-        ble_comm_att_send_data(ZD_HCI_handle,
-                               ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                               Send_buffer, 12, ATT_OP_AUTO_READ_CCC);
-        os_time_dly(1);
+        user_ble_notify_obj.param_put(Send_buffer, 12);
 
         //-------------------发送闹钟1定时数据--------------------------
         Send_buffer[6] = 0x05;
@@ -450,10 +432,7 @@ void parse_zd_data(unsigned char *LedCommand)
         Send_buffer[9] = alarm_clock[0].minute;
         Send_buffer[10] = alarm_clock[0].on_off;
         Send_buffer[11] = alarm_clock[0].mode;
-        ble_comm_att_send_data(ZD_HCI_handle,
-                               ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                               Send_buffer, 12, ATT_OP_AUTO_READ_CCC);
-        os_time_dly(1);
+        user_ble_notify_obj.param_put(Send_buffer, 12);
 
         //-------------------发送闹钟2定时数据--------------------------
         Send_buffer[6] = 0x05;
@@ -462,10 +441,7 @@ void parse_zd_data(unsigned char *LedCommand)
         Send_buffer[9] = alarm_clock[1].minute;
         Send_buffer[10] = alarm_clock[1].on_off;
         Send_buffer[11] = alarm_clock[1].mode;
-        ble_comm_att_send_data(ZD_HCI_handle,
-                               ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                               Send_buffer, 12, ATT_OP_AUTO_READ_CCC);
-        os_time_dly(1);
+        user_ble_notify_obj.param_put(Send_buffer, 12);
 
         //-------------------发送闹钟3定时数据--------------------------
         Send_buffer[6] = 0x05;
@@ -474,62 +450,41 @@ void parse_zd_data(unsigned char *LedCommand)
         Send_buffer[9] = alarm_clock[2].minute;
         Send_buffer[10] = alarm_clock[2].on_off;
         Send_buffer[11] = alarm_clock[2].mode;
-        ble_comm_att_send_data(ZD_HCI_handle,
-                               ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                               Send_buffer, 12, ATT_OP_AUTO_READ_CCC);
-        os_time_dly(1);
+        user_ble_notify_obj.param_put(Send_buffer, 12);
 
         //-------------------发送RGB接口模式--------------------------
         Send_buffer[6] = 0x04;
         Send_buffer[7] = 0x05;
         Send_buffer[8] = fc_effect.sequence;
-        ble_comm_att_send_data(ZD_HCI_handle,
-                               ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                               Send_buffer, 9, ATT_OP_AUTO_READ_CCC);
-        os_time_dly(1);
+        user_ble_notify_obj.param_put(Send_buffer, 9);
 
         //-------------------声控模式（手机麦或外麦--------------------------
         Send_buffer[6] = 0x06;
         Send_buffer[7] = 0x07;
         Send_buffer[8] = fc_effect.music.m_type;
-        ble_comm_att_send_data(ZD_HCI_handle,
-                               ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                               Send_buffer, 9, ATT_OP_AUTO_READ_CCC);
-        os_time_dly(1);
+        user_ble_notify_obj.param_put(Send_buffer, 9);
         //-------------------本地麦克风模式--------------------------
         Send_buffer[6] = 0x06;
         Send_buffer[7] = 0x06;
         Send_buffer[8] = fc_effect.music.m;
-        ble_comm_att_send_data(ZD_HCI_handle,
-                               ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                               Send_buffer, 9, ATT_OP_AUTO_READ_CCC);
-        os_time_dly(1);
+        user_ble_notify_obj.param_put(Send_buffer, 9);
         //流星
 
         //-------------------流星开关--------------------------
         Send_buffer[6] = 0x2F;
         Send_buffer[7] = 0x02;
         Send_buffer[8] = fc_effect.star_on_off;
-        ble_comm_att_send_data(ZD_HCI_handle,
-                               ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                               Send_buffer, 9, ATT_OP_AUTO_READ_CCC);
-        os_time_dly(1);
+        user_ble_notify_obj.param_put(Send_buffer, 9);
         //-------------------流星速度--------------------------
         Send_buffer[6] = 0x2F;
         Send_buffer[7] = 0x01;
         Send_buffer[8] = fc_effect.app_star_speed;
-        ble_comm_att_send_data(ZD_HCI_handle,
-                               ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                               Send_buffer, 9, ATT_OP_AUTO_READ_CCC);
-        os_time_dly(1);
+        user_ble_notify_obj.param_put(Send_buffer, 9);
         //-------------------流星周期--------------------------
         Send_buffer[6] = 0x2F;
         Send_buffer[7] = 0x03;
         Send_buffer[8] = fc_effect.meteor_period;
-        ble_comm_att_send_data(ZD_HCI_handle,
-                               ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                               Send_buffer, 9, ATT_OP_AUTO_READ_CCC);
-        os_time_dly(1);
+        user_ble_notify_obj.param_put(Send_buffer, 9);
 
         //电机
 
@@ -537,10 +492,7 @@ void parse_zd_data(unsigned char *LedCommand)
         Send_buffer[6] = 0x2F;
         Send_buffer[7] = 0x07;
         Send_buffer[8] = fc_effect.base_ins.period;
-        ble_comm_att_send_data(ZD_HCI_handle,
-                               ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                               Send_buffer, 9, ATT_OP_AUTO_READ_CCC);
-        os_time_dly(1);
+        user_ble_notify_obj.param_put(Send_buffer, 9);
 
     } else {
 
@@ -552,9 +504,7 @@ void parse_zd_data(unsigned char *LedCommand)
             Send_buffer[6] = 0x01;
             Send_buffer[7] = 0x01;
             Send_buffer[8] = LedCommand[2];
-            ble_comm_att_send_data(ZD_HCI_handle,
-                                   ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                                   Send_buffer, 9, ATT_OP_AUTO_READ_CCC);
+            user_ble_notify_obj.param_put(Send_buffer, 9);
         }
         //---------------------------------接收到设备时间数据，无需返回应答-----------------------------------
         if (LedCommand[0] == 0x06 && LedCommand[1] == 0x02) {
@@ -573,9 +523,7 @@ void parse_zd_data(unsigned char *LedCommand)
             Send_buffer[9] = LedCommand[3];
             Send_buffer[10] = LedCommand[4];
             Send_buffer[11] = LedCommand[5];
-            ble_comm_att_send_data(ZD_HCI_handle,
-                                   ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                                   Send_buffer, 12, ATT_OP_AUTO_READ_CCC);
+            user_ble_notify_obj.param_put(Send_buffer, 12);
 
             if (LedCommand[1] == 0x00) {
                 alarm_clock[0].hour = LedCommand[2];
@@ -736,9 +684,7 @@ void parse_zd_data(unsigned char *LedCommand)
                     Send_buffer[6] = 0x06;
                     Send_buffer[7] = 0x06;
                     Send_buffer[8] = LedCommand[2];
-                    ble_comm_att_send_data(
-                        ZD_HCI_handle, ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                        Send_buffer, 9, ATT_OP_AUTO_READ_CCC);
+                    user_ble_notify_obj.param_put(Send_buffer, 9);
                 }
                 phone_music_soure = 1;
             }
@@ -750,9 +696,7 @@ void parse_zd_data(unsigned char *LedCommand)
                 Send_buffer[6] = 0x06;
                 Send_buffer[7] = 0x07;
                 Send_buffer[8] = LedCommand[2];
-                ble_comm_att_send_data(ZD_HCI_handle,
-                                       ATT_CHARACTERISTIC_fff1_01_VALUE_HANDLE,
-                                       Send_buffer, 9, ATT_OP_AUTO_READ_CCC);
+                user_ble_notify_obj.param_put(Send_buffer, 9);
             }
 
             //---------------------------------设置麦克风灵，电机，流星敏度-----------------------------------
@@ -836,6 +780,63 @@ void parse_led_strip_data(u8 *pBuf, u8 len)
     /* 为兼容全彩的协议 */
 
     save_user_data_area3();
+}
+
+/* ---------------------------------------------------------------------- */
+/* APP 下发帧静态槽：BLE 回调只拷贝并投递，解析/存盘放到 msg_task 线程执行 */
+/* ---------------------------------------------------------------------- */
+#define APP_RX_FRAME_MAX_LEN                                                   \
+    64 // 大于 64 字节的写包直接丢弃（当前协议单包 < 32）
+#define APP_RX_SLOT_NUM 4
+
+typedef struct
+{
+    u8 data[APP_RX_FRAME_MAX_LEN];
+    u16 len;
+    volatile u8 used;
+} app_rx_slot_t;
+
+static app_rx_slot_t app_rx_slot[APP_RX_SLOT_NUM];
+
+/**
+ * @brief BLE 写回调入口：把协议栈 buffer 拷进空闲槽并投递给 msg_task
+ * @note  可在蓝牙协议栈线程/中断上下文调用；不做业务解析、不阻塞等待
+ */
+void app_protocol_rx_from_ble(const u8 *buf, u16 len)
+{
+    u8 i;
+
+    if (!buf || len == 0 || len > APP_RX_FRAME_MAX_LEN) {
+        return;
+    }
+
+    for (i = 0; i < APP_RX_SLOT_NUM; i++) {
+        if (app_rx_slot[i].used) {
+            continue;
+        }
+        app_rx_slot[i].used = 1;
+        memcpy(app_rx_slot[i].data, buf, len);
+        app_rx_slot[i].len = len;
+        if (os_taskq_post("msg_task", 2, MSG_APP_PROTOCOL_RX,
+                          (int)(&app_rx_slot[i])) != 0) {
+            app_rx_slot[i].used = 0; // 投递失败，归还槽位
+        }
+        return;
+    }
+}
+
+/**
+ * @brief msg_task 处理槽位：解析执行并回收槽位
+ */
+void app_protocol_rx_handle(void *slot)
+{
+    app_rx_slot_t *rx = (app_rx_slot_t *)slot;
+
+    if (!rx) {
+        return;
+    }
+    parse_led_strip_data(rx->data, (u8)rx->len);
+    rx->used = 0;
 }
 
 /* -------------------------------------DPID_CONTROL_DATA 调节模式----------------------------- */

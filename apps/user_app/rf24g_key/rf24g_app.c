@@ -150,8 +150,8 @@ void RF24G_Key_Handle(void)
                 key_value != RF24_ON_OFF && key_value != RFKEY_LIGHT_PLUS &&
                 key_value != RFKEY_LIGHT_SUB && key_value != RFKEY_SPEED_PLUS &&
 
-                key_value != RFKEY_SPEED_SUB && key_value != RFKEY_2H &&
-                key_value != RFKEY_1H) {
+                key_value != RFKEY_SPEED_SUB && key_value != RFKEY_4H &&
+                key_value != RFKEY_2H) {
                 set_ir_auto(IS_PAUSE);
             }
 
@@ -286,10 +286,10 @@ void RF24G_Key_Handle(void)
             if (key_value == RFKEY_MUSIC3) {
                 app_set_music_mode(3);
             }
-            if (key_value == RFKEY_2H) {
+            if (key_value == RFKEY_4H) {
                 ls_set_countdown(2);
             }
-            if (key_value == RFKEY_1H) {
+            if (key_value == RFKEY_2H) {
                 ls_set_countdown(1);
             }
             if (key_value == RFKEY_MODE_ADD) {

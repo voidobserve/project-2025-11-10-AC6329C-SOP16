@@ -125,4 +125,12 @@ unsigned long string_hex_Byte(char *str, unsigned char Byte_num);
 unsigned short dp_extract_data_handle(unsigned char *buff);
 extern void printf_buf(u8 *buf, u32 len);
 
+/* 用户消息队列 ID（接在 one_wire.h 的 MSG_SEQUENCER_ONE_WIRE_SEND_INFO 之后） */
+#define MSG_APP_PROTOCOL_RX 0x02
+
+/* BLE 协议栈回调入口：把写包拷入静态槽并投递 msg_task */
+void app_protocol_rx_from_ble(const uint8_t *buf, uint16_t len);
+/* msg_task 内解析并回收槽位 */
+void app_protocol_rx_handle(void *slot);
+
 #endif

@@ -387,13 +387,10 @@ int key_driver_init(void)
     int err;
 
 #if TCFG_RF24GKEY_ENABLE
-    extern void RF24G_Key_Handle(void);
-    extern void RF24G_Key_Long_Scan(void);
     extern struct key_driver_para rf24g_scan_para;
-    extern struct RF24G_PARA is_rf24g_;
     sys_s_hi_timer_add((void *)&rf24g_scan_para, key_driver_scan, rf24g_scan_para.scan_time); //注册按键扫描定时器
-    sys_s_hi_timer_add(NULL, RF24G_Key_Handle, is_rf24g_._sacn_t); //注册按键扫描定时器
-    sys_s_hi_timer_add(NULL, RF24G_Key_Long_Scan, is_rf24g_._sacn_t); //注册按键扫描定时器
+    // RF24G_Key_Handle()/RF24G_Key_Long_Scan() 改由 led_task(main_while) 每 10ms 调用，
+    // 不在定时器回调里直接改灯效段参数，避免与 WS2812FX_service 并发冲突。
 
 #endif 
 
@@ -523,4 +520,3 @@ REGISTER_LP_TARGET(softoff_wake_key) = {
     .is_idle = get_key_wakeup_send_flag,
 };
 #endif
-

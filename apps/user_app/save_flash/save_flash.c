@@ -4,6 +4,10 @@
 #include "save_flash.h"
 #define CFG_USER_LED_LEDGTH_DATA 3
 
+/* syscfg 单个 id 最多 255 字节，超限时写入会失败 */
+typedef char
+    save_flash_size_must_fit_syscfg[(sizeof(save_flash_t) <= 255) ? 1 : -1];
+
 /*******************************************************************************************************
 **函数名：上电读取FLASH里保存的指令数据
 **输  出：
@@ -17,7 +21,7 @@ void read_flash_device_status_init(void)
 {
 
 #if 1
-    u8 res;
+    int res;
     save_flash_t save_flash3;
 
     memset((u8 *)&save_flash3, 0, sizeof(save_flash_t));
@@ -27,7 +31,8 @@ void read_flash_device_status_init(void)
 
     os_time_dly(1);
 
-    if (save_flash3.header != 0x55) //第一次上电
+    if (res != (int)sizeof(save_flash_t) ||
+        save_flash3.header != SAVE_FLASH_HEADER) //首次上电/读取失败/旧布局
     {
 
         fc_data_init();
@@ -45,7 +50,7 @@ void read_flash_device_status_init(void)
 void save_user_data_area3(void)
 {
     save_flash_t save_data;
-    save_data.header = 0x55;
+    save_data.header = SAVE_FLASH_HEADER;
 
     memcpy((u8 *)(&save_data.fc_save), (u8 *)(&fc_effect), sizeof(fc_effect_t));
     syscfg_write(CFG_USER_LED_LEDGTH_DATA, (u8 *)(&save_data),

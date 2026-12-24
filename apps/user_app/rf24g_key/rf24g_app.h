@@ -97,13 +97,14 @@ struct RF24G_PARA
 #define RFKEY_MUSIC1       0x50
 #define RFKEY_MUSIC2       0x4A
 #define RFKEY_MUSIC3       0x44
-#define RFKEY_2H           0x43
-#define RFKEY_1H           0x4F
+#define RFKEY_4H           0x43 // 实际为 4 小时定时（旧宏名与功能相反，已正名）
+#define RFKEY_2H           0x4F // 实际为 2 小时定时（旧宏名与功能相反，已正名）
 
 extern rf24g_pair_t rf24g_pair[]; //需要写flash
 extern rf24g_ins_t rf24g_ins;
 
 void RF24G_Key_Handle(void);
+void RF24G_Key_Long_Scan(void);
 
 #endif
 #endif
