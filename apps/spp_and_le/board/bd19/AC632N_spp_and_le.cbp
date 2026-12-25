@@ -914,10 +914,6 @@
 		<Unit filename="../../../user_app/led_strip/led_strip_voice.c">
 			<Option compilerVar="CC" />
 		</Unit>
-		<Unit filename="../../../user_app/led_strip/paint_tool.c">
-			<Option compilerVar="CC" />
-		</Unit>
-		<Unit filename="../../../user_app/led_strip/paint_tool.h" />
 		<Unit filename="../../../user_app/one_wire/one_wire.c">
 			<Option compilerVar="CC" />
 		</Unit>

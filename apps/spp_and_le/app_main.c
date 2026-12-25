@@ -34,9 +34,6 @@
 #include "rf24g_app.h"
 #include "user_ble_notify.h"
 
-// OS_SEM LED_TASK_SEM;
-static OS_SEM led_tick_sem; // 10ms 定时器 -> 灯效线程心跳信号量
-
 /*任务列表   */
 const struct task_info task_info_table[] = {
 #if CONFIG_APP_FINDMY
@@ -409,16 +406,6 @@ void user_msg_handle_task(void)
     } // while (1)
 }
 
-/*
- * 10ms 定时器回调：只推进动画时基并投递心跳信号量，重活全部在 led_task 线程。
- * 这样 tick_ms 是真实 10ms 硬件定时器时基，不受主循环耗时/阻塞影响。
- */
-static void app_tick_10ms(void)
-{
-    run_tick_per_10ms();
-    os_sem_post(&led_tick_sem);
-}
-
 static void ble_notify_task(void)
 {
     user_ble_notify_obj.param_handle();
@@ -426,35 +413,19 @@ static void ble_notify_task(void)
 
 void main_while(void)
 {
-    unsigned long last_tick = 0;
-
     read_flash_device_status_init();
     full_color_init();
 
-    /* 所有灯效资源初始化完成后再启动 10ms 节拍，避免回调早于段配置 */
-    sys_s_hi_timer_add(NULL, app_tick_10ms, 10);
-    // sys_s_hi_timer_add(NULL, WS2812FX_service, 10);
-
     while (1) {
-        /* 没有新节拍就阻塞，不再 os_time_dly(1) 空转 */
-        os_sem_pend(&led_tick_sem, 0);
-        /* 循环被长耗时拖住时定时器会积压多个信号量：同一拍只处理一次 */
-        unsigned long now_tick = HAL_GetTick();
-        if (now_tick == last_tick) {
-            continue;
-        }
-        last_tick = now_tick;
-
         /* 2.4G 按键、动画段配置都在 led_task 单线程执行，避免与 service 并发改段 */
         RF24G_Key_Handle();
         RF24G_Key_Long_Scan();
         effect_stepmotor(); // 声控，电机的音乐效果
         stepmotor();        // 无霍尔时，电机停止指令计时
-#if 0
-        // power_motor_Init();  // 电机
-#endif
         sound_handle();
+        run_tick_per_10ms();
         WS2812FX_service();
+        os_time_dly(1);
     }
 }
 
@@ -468,7 +439,6 @@ void my_main(void)
     led_state_init();
     mcu_com_init(); // 电机一线通信
 
-    os_sem_create(&led_tick_sem, 0);
     user_ble_notify_init();
 
     task_create(user_msg_handle_task, NULL, "msg_task");

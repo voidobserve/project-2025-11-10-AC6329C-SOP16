@@ -122,14 +122,22 @@ u16 check_mic_adc(void)
 //PWM控制函数
 void fc_rgbw_driver(u8 r, u8 g, u8 b, u8 w)
 {
-    u32 duty1, duty2, duty3, duty4;
-    duty1 = (u32)r * 10000 / 255; //占空比转为0~10000
-    duty2 = (u32)b * 10000 / 255; //占空比转为0~10000
-    duty3 = (u32)g * 10000 / 255; //占空比转为0~010000
-    duty4 = (u32)w * 10000 / 255; //占空比转为0~010000
-    //设置一个通道的占空比
-    mcpwm_set_duty(pwm_ch0, duty1); // R
-    mcpwm_set_duty(pwm_ch1, duty2); // B（PA7 接 pwm_ch1）
-    mcpwm_set_duty(pwm_ch2, duty3); // G（PA2 接 pwm_ch2）
-    mcpwm_set_duty(pwm_ch3, duty4); //W
+    // 按通道缓存上次占空比；值不变就不重写 MCPWM，避免运行中重复写同值导致输出抖动
+    static int last_duty[4] = {-1, -1, -1, -1};
+    u16 duty[4] = {
+        (u16)((u32)r * 10000 / 255),
+        (u16)((u32)b * 10000 / 255),
+        (u16)((u32)g * 10000 / 255),
+        (u16)((u32)w * 10000 / 255),
+    };
+    static const pwm_ch_num_type ch[4] = {pwm_ch0, pwm_ch1, pwm_ch2, pwm_ch3};
+    u8 i;
+
+    for (i = 0; i < 4; i++) {
+        // 只有占空比变化时才写硬件
+        if (duty[i] != last_duty[i]) {
+            mcpwm_set_duty(ch[i], duty[i]);
+            last_duty[i] = duty[i];
+        }
+    }
 }

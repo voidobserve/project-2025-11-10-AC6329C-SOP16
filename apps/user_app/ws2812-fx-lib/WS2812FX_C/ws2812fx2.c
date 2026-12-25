@@ -45,6 +45,7 @@ keil MDK 编译器不支持二进制表示，因此首先要实现binary.h文件
 #include <string.h>
 
 #include "led_strip_sys.h"
+#include "system/timer.h"
 
 static uint16_t _rand16seed;
 static void (*customShow)(void) = NULL;
@@ -100,101 +101,76 @@ ws218运行
 */
 extern u8 ws2811fx_set_cycle;
 
-// 一次最多补齐的动画步数，防止长时间阻塞后集中补帧占用过久
-#define WS2812FX_CATCHUP_MAX 20
+/*
+ * 双机动画同步：使用系统真实毫秒时基，并把阻塞期间漏掉的帧按原节拍补齐。
+ *
+ * 主循环自增 tick 会因负载不同而快慢不一（BLE、声控、写 flash 等）；旧逻辑
+ * 又把下一次触发设为“本次 now + delay”，迟到的帧永久丢失，两台设备的颜色
+ * 渐变/呼吸/七彩效果速度就会越跑越偏。这里改为：
+ *   - now 取系统毫秒，不依赖主循环跑多快；
+ *   - next_time 在原定节拍上累加；
+ *   - 落后时补跑欠下的帧，再统一 show。
+ */
+static unsigned long WS2812FX_now_ms(void)
+{
+    return (unsigned long)sys_timer_get_ms();
+}
+
+/* 一次最多补齐的动画步数，防止极端长时间阻塞后集中补帧占用过久 */
+#define WS2812FX_CATCHUP_MAX 64
 
 void WS2812FX_service()
 {
-#if 0
     if (_running || _triggered) {
-
-        unsigned long now = 0;
-
-        now = millis(); // Be aware, millis() rolls over every 49 days
-
+        unsigned long now = WS2812FX_now_ms();
         uint8_t doShow = false;
+
         for (uint8_t i = 0; i < _active_segments_len; i++) {
-            if (_active_segments[i] != INACTIVE_SEGMENT) {
-                _seg = &_segments[_active_segments[i]];
-                _seg_len = (uint16_t)(_seg->stop - _seg->start + 1);
-                _seg_rt = &_segment_runtimes[i];
-                CLR_FRAME_CYCLE;
+            if (_active_segments[i] == INACTIVE_SEGMENT) {
+                continue;
+            }
+            _seg = &_segments[_active_segments[i]];
+            _seg_len = (uint16_t)(_seg->stop - _seg->start + 1);
+            _seg_rt = &_segment_runtimes[i];
+            CLR_FRAME_CYCLE;
 
-                uint16_t delay = 0;
-                uint8_t catchup = 0;
-                uint8_t first = (_seg_rt->counter_mode_call == 0);
+            uint16_t delay = 0;
+            uint8_t catchup = 0;
+            uint8_t first = (_seg_rt->counter_mode_call == 0);
 
-                if (_triggered) {
-                    SET_FRAME;
-                    doShow = true;
+            if (_triggered) {
+                SET_FRAME;
+                doShow = true;
 
+                delay = _seg->mode();
+                _seg_rt->next_time = now + max(delay, SPEED_MIN);
+                _seg_rt->counter_mode_call++;
+            } else if (first || (int32_t)(now - _seg_rt->next_time) >= 0) {
+                SET_FRAME;
+                doShow = true;
+
+                if (first) {
                     delay = _seg->mode();
                     _seg_rt->next_time = now + max(delay, SPEED_MIN);
                     _seg_rt->counter_mode_call++;
-                } else if (first || (int32_t)(now - _seg_rt->next_time) >= 0) {
-                    SET_FRAME;
-                    doShow = true;
-
-                    if (first) {
-                        // 启动/换效果后的第一拍：只走一步并建立相位。
-                        // 不用 next_time==0 当哨兵：32 位 tick 回绕/高位启动时会被有符号差判负而冻结。
+                } else {
+                    /* 按原节拍补齐落后帧，不丢掉迟到时间，否则两台速度会漂移 */
+                    while ((int32_t)(now - _seg_rt->next_time) >= 0) {
                         delay = _seg->mode();
-                        _seg_rt->next_time = now + max(delay, SPEED_MIN);
                         _seg_rt->counter_mode_call++;
-                    } else {
-                        // 按真实时间补齐被阻塞/长耗时吞掉的步数；下一拍按原相位累加
-                        while ((int32_t)(now - _seg_rt->next_time) >= 0) {
-                            delay = _seg->mode();
-                            _seg_rt->counter_mode_call++;
-                            _seg_rt->next_time += max(delay, SPEED_MIN);
-                            if (++catchup >= WS2812FX_CATCHUP_MAX) {
-                                if ((int32_t)(now - _seg_rt->next_time) >= 0) {
-                                    _seg_rt->next_time =
-                                        now + max(delay, SPEED_MIN);
-                                }
-                                break;
+                        _seg_rt->next_time += max(delay, SPEED_MIN);
+                        if (++catchup >= WS2812FX_CATCHUP_MAX) {
+                            if ((int32_t)(now - _seg_rt->next_time) >= 0) {
+                                _seg_rt->next_time =
+                                    now + max(delay, SPEED_MIN);
                             }
+                            break;
                         }
                     }
                 }
             }
         }
         if (doShow) {
-            //  delay(1); // for ESP32 (see https://forums.adafruit.com/viewtopic.php?f=47&t=117327)
-
-            WS2812FX_show();
-        }
-        _triggered = false;
-    }
-#endif
-
-    if (_running || _triggered) {
-
-        unsigned long now = 0;
-
-        now = millis(); // Be aware, millis() rolls over every 49 days
-
-        uint8_t doShow = false;
-        for (uint8_t i = 0; i < _active_segments_len; i++) {
-            if (_active_segments[i] != INACTIVE_SEGMENT) {
-                _seg = &_segments[_active_segments[i]];
-                _seg_len = (uint16_t)(_seg->stop - _seg->start + 1);
-                _seg_rt = &_segment_runtimes[i];
-                CLR_FRAME_CYCLE;
-
-                if (now >= _seg_rt->next_time || _triggered) {
-                    SET_FRAME;
-                    doShow = true;
-
-                    uint16_t delay = _seg->mode();
-                    _seg_rt->next_time = now + max(delay, SPEED_MIN);
-                    _seg_rt->counter_mode_call++;
-                }
-            }
-        }
-        if (doShow) {
-            //  delay(1); // for ESP32 (see https://forums.adafruit.com/viewtopic.php?f=47&t=117327)
-
             WS2812FX_show();
         }
         _triggered = false;
@@ -276,9 +252,9 @@ void WS2812FX_stop()
 
 void WS2812FX_play(void)
 {
-    // 暂停期间 service 不跑，恢复时刷新相位，避免把暂停时长当成丢帧一次补 20 步
+    // 暂停期间 service 不跑，恢复时刷新相位，避免把暂停时长当成丢帧集中补跑
     if (!_running) {
-        unsigned long now = millis();
+        unsigned long now = WS2812FX_now_ms();
         for (uint8_t i = 0; i < _active_segments_len; i++) {
             _segment_runtimes[i].next_time = now + SPEED_MIN;
         }
