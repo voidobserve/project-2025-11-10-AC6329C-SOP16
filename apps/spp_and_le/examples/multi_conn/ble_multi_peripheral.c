@@ -507,6 +507,7 @@ u8 offset = 0;
     }
 #endif
 
+    // 广播头
 	u8 info[13];    //客户机型数据
     info[0] = 'Z';
     info[1] = 'D';

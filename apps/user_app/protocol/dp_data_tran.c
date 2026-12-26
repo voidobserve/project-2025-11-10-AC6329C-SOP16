@@ -344,7 +344,7 @@ void fb_RGBsequence(void)
     tp_buffer[0] = 0x04;
     tp_buffer[1] = 0x05;
     tp_buffer[2] = fc_effect.sequence;
-    zd_fb_2_app(tp_buffer, 6);
+    zd_fb_2_app(tp_buffer, 3);
 }
 
 /**
@@ -357,7 +357,7 @@ void fb_motor_speed(void)
     tp_buffer[0] = 0x2F;
     tp_buffer[1] = 0x07;
     tp_buffer[2] = fc_effect.base_ins.period;
-    zd_fb_2_app(tp_buffer, 6);
+    zd_fb_2_app(tp_buffer, 3);
 }
 
 void fb_motor_mode(void)
@@ -367,7 +367,7 @@ void fb_motor_mode(void)
     tp_buffer[0] = 0x2F;
     tp_buffer[1] = 0x06;
     tp_buffer[2] = fc_effect.base_ins.mode;
-    zd_fb_2_app(tp_buffer, 6);
+    zd_fb_2_app(tp_buffer, 3);
 }
 
 /* 解析中道数据，主要是静态模式，和动态效果的“基本”效果 */
